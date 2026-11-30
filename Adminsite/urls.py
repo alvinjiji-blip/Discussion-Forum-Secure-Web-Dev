@@ -16,5 +16,5 @@ urlpatterns = [
     path('delete_category/<int:c_id>/',views.delete_category,name="delete_category"),
     path('delete-user/<int:user_id>/', views.delete_user, name='delete_user'),
     path('delete_req/<int:user_id>/', views.delete_req, name='delete_req'),
-
+    path('accept_req/<int:req_id>/', views.accept_req, name='accept_req'),
 ]
