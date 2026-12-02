@@ -1,4 +1,10 @@
+import hashlib
 
+from django.contrib.auth.hashers import make_password
+from django.db import transaction
+from django.utils import timezone
+
+from Adminsite.models import Admin_RegDB, AdminInvitation
 from django.shortcuts import render, redirect, get_object_or_404
 from .models import (
     RegisterDB, Post, Like, Comment, Reply, UserProfile,
@@ -105,33 +111,114 @@ def reg_page(request):
 
 
 def reg_save(request):
-    if request.method == "POST":
-        f_name = request.POST.get('reg_name', '').strip()
-        u_name = request.POST.get('reg_uname', '').strip()
-        mob = request.POST.get('reg_mob', '').strip()
-        mail = request.POST.get('reg_mail', '').strip()
-        pwd = request.POST.get('reg_pass', '')
+    if request.method != "POST":
+        return redirect('reg_page')
 
-        if not f_name or not u_name or not pwd:
-            messages.error(request, "Please fill in all required fields.")
+    account_role = request.POST.get('account_role', 'USER').strip().upper()
+
+    f_name = request.POST.get('reg_name', '').strip()
+    u_name = request.POST.get('reg_uname', '').strip()
+    mob = request.POST.get('reg_mob', '').strip()
+    mail = request.POST.get('reg_mail', '').strip()
+    pwd = request.POST.get('reg_pass', '')
+
+    # Reject unexpected role values
+    if account_role not in ['USER', 'ADMIN']:
+        messages.error(request, "Invalid account type selected.")
+        return redirect('reg_page')
+
+    # ADMIN REGISTRATION
+    if account_role == 'ADMIN':
+
+        invitation_code = request.POST.get('invitation_code', '').strip()
+
+        if not mail or not pwd or not invitation_code:
+            messages.error(
+                request,
+                "Please enter your email, password and admin invitation code."
+            )
             return redirect('reg_page')
 
-        if RegisterDB.objects.filter(username=u_name).exists():
-            messages.error(request, "Username already exists.")
+        if Admin_RegDB.objects.filter(email=mail).exists():
+            messages.error(request, "An administrator with this email already exists.")
             return redirect('reg_page')
 
-        RegisterDB.objects.create(
-            full_name=f_name,
-            username=u_name,
-            email=mail,
-            phone=mob,
-            password=pwd
-        )
+        code_hash = hashlib.sha256(
+            invitation_code.encode()
+        ).hexdigest()
 
-        messages.success(request, "Registration successful. Please sign in.")
-        return redirect('user_login_page')
+        try:
+            with transaction.atomic():
 
-    return redirect('reg_page')
+                invitation = AdminInvitation.objects.select_for_update().filter(
+                    code_hash=code_hash,
+                    is_revoked=False,
+                    used_at__isnull=True,
+                    expires_at__gt=timezone.now()
+                ).first()
+
+                if not invitation:
+                    messages.error(
+                        request,
+                        "Invalid, expired, revoked or already-used invitation code."
+                    )
+                    return redirect('reg_page')
+
+                admin_count = Admin_RegDB.objects.filter(
+                    role='ADMIN',
+                    is_active=True
+                ).count()
+
+                if admin_count >= 4:
+                    messages.error(
+                        request,
+                        "The maximum of 4 active Standard Admin accounts has been reached."
+                    )
+                    return redirect('reg_page')
+
+                new_admin = Admin_RegDB.objects.create(
+                    email=mail,
+                    password=make_password(pwd),
+                    role='ADMIN',
+                    is_active=True
+                )
+
+                invitation.used_at = timezone.now()
+                invitation.used_by = new_admin
+                invitation.save(update_fields=['used_at', 'used_by'])
+
+            messages.success(
+                request,
+                "Admin registration successful. Please sign in through Admin Login."
+            )
+            return redirect('admin_login_page')
+
+        except Exception:
+            messages.error(
+                request,
+                "Admin registration could not be completed. Please try again."
+            )
+            return redirect('reg_page')
+
+    # NORMAL USER REGISTRATION
+    if not f_name or not u_name or not pwd:
+        messages.error(request, "Please fill in all required fields.")
+        return redirect('reg_page')
+
+    if RegisterDB.objects.filter(username=u_name).exists():
+        messages.error(request, "Username already exists.")
+        return redirect('reg_page')
+
+    RegisterDB.objects.create(
+        full_name=f_name,
+        username=u_name,
+        email=mail,
+        phone=mob,
+        password=pwd
+    )
+
+    messages.success(request, "Registration successful. Please sign in.")
+    return redirect('user_login_page')
 
 
 def profile_page(request):

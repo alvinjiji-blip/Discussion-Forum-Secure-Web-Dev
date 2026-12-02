@@ -34,7 +34,10 @@
     overflow: hidden;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
 }
-
+    .delete-btn {
+    cursor: pointer;
+    font-family: inherit;
+}
     .card-heading {
     padding: 24px 30px;
     border-bottom: 1px solid #edf0f4;
@@ -212,6 +215,16 @@
 </style>
 
 <div class="category-container">
+    {% if messages %}
+    {% for message in messages %}
+        <div class="alert alert-{{ message.tags|default:'info' }} alert-dismissible fade show"
+             role="alert">
+            {{ message }}
+            <button type="button" class="btn-close"
+                    data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    {% endfor %}
+{% endif %}
 
     <h2 class="page-title">Category Management</h2>
 
@@ -271,13 +284,17 @@
                                     Edit
                                 </a>
 
-                                <a href="{% url 'delete_category' c_id=d.id %}"
-                                   class="delete-btn"
-                                   onclick="return confirm('Are you sure you want to delete this category?');">
+                                
+                            <form method="POST" action="{% url 'delete_category' c_id=d.id %}">
+                                {% csrf_token %}
+                                <button type="submit"
+                                        class="delete-btn"
+                                        onclick="return confirm('Are you sure you want to delete this category?');">
                                     Delete
-                                </a>
-
-                            </div>
+                                </button>
+                            </form>
+                           
+                        </div>
                         </td>
 
                     </tr>

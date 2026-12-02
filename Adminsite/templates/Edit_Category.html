@@ -8,6 +8,18 @@
 </head>
 <body>
 <div class="form-container">
+    {% if messages %}
+    {% for message in messages %}
+        <div class="alert alert-{{ message.tags|default:'info' }} alert-dismissible fade show"
+             role="alert">
+            {{ message }}
+            <button type="button" class="btn-close"
+                    data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    {% endfor %}
+{% endif %}
+
+
             <div class="form-box">
                 <h2>Edit Category</h2>
                 <form method="post" enctype="multipart/form-data" action="{% url 'update_category' c_id=data.id %}">
@@ -21,7 +33,7 @@
                         <img src="{{data.Cat_Image.url}}" width="70px;" height="70px;">
                         <input type="file" id="cat_image" name="cat_image" accept="image/*" >
                     </div>
-                    <button type="submit" class="submit-btn">Add Category</button>
+                    <button type="submit" class="submit-btn">Update Category</button>
                 </form>
             </div>
         </div>

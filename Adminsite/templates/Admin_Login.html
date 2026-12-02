@@ -260,6 +260,13 @@
 
                     <h3 class="text-center">Admin Login</h3>
                     <p class="subtitle">Welcome back! Sign in to continue.</p>
+                    {% if messages %}
+    {% for message in messages %}
+        <div class="alert alert-danger" role="alert">
+            {{ message }}
+        </div>
+    {% endfor %}
+{% endif %}
 
                     <form action="{% url 'admin_login' %}" class="signin-form" method="post">
 

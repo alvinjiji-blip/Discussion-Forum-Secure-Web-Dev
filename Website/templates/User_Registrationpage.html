@@ -119,7 +119,14 @@
         }
 
         .field-icon:hover { color: #fff; }
+        #account_role {
+            color: #fff;
+        }
 
+        #account_role option {
+            color: #212529;
+            background-color: #fff;
+        }
         .register-card .submit {
             height: 54px;
             border: none;
@@ -292,7 +299,24 @@
                             <input type="tel" class="form-control"
                                    placeholder="Mobile Number" name="reg_mob" required>
                         </div>
+                        <!-- Select Account Type -->
+<div class="form-group">
+    <select class="form-control" name="account_role"
+            id="account_role" required>
+        <option value="USER" selected>Register as User</option>
+        <option value="ADMIN">Register as Admin</option>
+    </select>
+</div>
 
+<!-- Invitation Code: only required for Admin -->
+<div class="form-group" id="invitation-field" style="display: none;">
+    <input
+        type="text"
+        class="form-control"
+        name="invitation_code"
+        id="invitation_code"
+        placeholder="Enter Admin Invitation Code">
+</div>
                         <!-- Profile photo upload -->
                         <div class="form-group">
                             <label for="reg_profile_image" class="photo-label">
@@ -365,6 +389,20 @@
             this.classList.add('fa-eye');
         }
     });
+const roleSelect = document.getElementById('account_role');
+const invitationField = document.getElementById('invitation-field');
+const invitationInput = document.getElementById('invitation_code');
+
+roleSelect.addEventListener('change', function () {
+    if (this.value === 'ADMIN') {
+        invitationField.style.display = 'block';
+        invitationInput.required = true;
+    } else {
+        invitationField.style.display = 'none';
+        invitationInput.required = false;
+        invitationInput.value = '';
+    }
+});
 </script>
 
 <script src="{% static 'reg/js/jquery.min.js' %}"></script>
