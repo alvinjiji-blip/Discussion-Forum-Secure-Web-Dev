@@ -276,8 +276,13 @@
 
     <!-- Navbar -->
     <div class="navbar">
-        <h3>Category</h3>
-
+        <h3>
+        {% if request.session.admin_role == 'SUPER_ADMIN' %}
+    <p>Welcome, Super Admin!</p>
+{% else %}
+    <p>Welcome, Admin!</p>
+{% endif %}
+    </h3>
         <a href="{% url 'user_login_page' %}" class="login-btn">
             <i class="fa-solid fa-arrow-left"></i> Back to Login
         </a>

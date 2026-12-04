@@ -1,20 +1,27 @@
-import hashlib
 
-from django.contrib.auth.hashers import make_password
+import hashlib
+import secrets
+import os
+import json
+
+from datetime import timedelta
+
+from django.contrib.auth.hashers import make_password, check_password
+from django.views.decorators.http import require_POST
 from django.db import transaction
 from django.utils import timezone
+from django.core.mail import send_mail
+from django.shortcuts import render, redirect, get_object_or_404
+from django.http import JsonResponse
+from django.conf import settings
+from django.contrib import messages
 
 from Adminsite.models import Admin_RegDB, AdminInvitation
-from django.shortcuts import render, redirect, get_object_or_404
+
 from .models import (
     RegisterDB, Post, Like, Comment, Reply, UserProfile,
     CategoryDB, CategoryRequest
 )
-from django.http import JsonResponse
-from django.conf import settings
-from django.contrib import messages
-import os
-import json
 
 
 def front_page(request):
@@ -73,12 +80,16 @@ def user_login_page(request):
     if 'Username' in request.session:
         username = request.session.get('Username')
 
-        if RegisterDB.objects.filter(username=username).exists():
+        if RegisterDB.objects.filter(
+            username=username,
+            is_active=True
+        ).exists():
             return redirect('front_page')
 
         request.session.flush()
 
     return render(request, "User_Loginpage.html")
+
 
 
 def login(request):
@@ -94,16 +105,208 @@ def login(request):
 
     user = RegisterDB.objects.filter(
         username=l_name,
-        password=l_pwd
+        is_active=True
     ).first()
 
-    if user:
+    if not user:
+        messages.error(
+            request,
+            "Invalid username or password. Please try again."
+        )
+        return redirect('user_login_page')
+
+    # Check whether the account is temporarily locked
+    if user.locked_until and timezone.now() < user.locked_until:
+        remaining_minutes = max(
+            1,
+            int((user.locked_until - timezone.now()).total_seconds() // 60) + 1
+        )
+
+        messages.error(
+            request,
+            f"Account temporarily locked. Try again in approximately "
+            f"{remaining_minutes} minutes."
+        )
+        return redirect('user_login_page')
+
+    # Clear expired lockout
+    if user.locked_until and timezone.now() >= user.locked_until:
+        user.failed_login_attempts = 0
+        user.locked_until = None
+        user.save(update_fields=[
+            'failed_login_attempts',
+            'locked_until'
+        ])
+
+    # Verify hashed password
+    password_valid = check_password(l_pwd, user.password)
+
+    # Support existing plain-text passwords
+    if not password_valid and user.password == l_pwd:
+        password_valid = True
+
+        # Upgrade old password to a secure hash
+        user.password = make_password(l_pwd)
+        user.save(update_fields=['password'])
+
+    # Handle incorrect password
+    if not password_valid:
+        user.failed_login_attempts += 1
+
+        if user.failed_login_attempts >= 5:
+            user.locked_until = timezone.now() + timedelta(minutes=15)
+
+            user.save(update_fields=[
+                'failed_login_attempts',
+                'locked_until'
+            ])
+
+            messages.error(
+                request,
+                "Too many incorrect attempts. Your account is locked "
+                "for 15 minutes."
+            )
+        else:
+            user.save(update_fields=['failed_login_attempts'])
+
+            remaining_attempts = 5 - user.failed_login_attempts
+
+            messages.error(
+                request,
+                f"Invalid username or password. "
+                f"{remaining_attempts} attempts remaining."
+            )
+
+        return redirect('user_login_page')
+
+    # Reset failed attempts after correct password
+    user.failed_login_attempts = 0
+    user.locked_until = None
+    user.save(update_fields=[
+        'failed_login_attempts',
+        'locked_until'
+    ])
+
+    if not user.email:
+        messages.error(
+            request,
+            "Your account does not have an email address. Contact support."
+        )
+        return redirect('user_login_page')
+
+    # Generate a six-digit OTP
+    otp = str(secrets.randbelow(900000) + 100000)
+
+    request.session.cycle_key()
+
+    request.session['pending_user_otp'] = {
+        'username': user.username,
+        'otp_hash': hashlib.sha256(otp.encode()).hexdigest(),
+        'expires_at': (
+            timezone.now() +
+            timedelta(minutes=settings.OTP_EXPIRY_MINUTES)
+        ).timestamp(),
+        'attempts': 0
+    }
+
+    # Send OTP to registered email
+    try:
+        send_mail(
+            'Discussion Forum - Login Verification Code',
+            f'Your login verification code is {otp}. '
+            f'It expires in {settings.OTP_EXPIRY_MINUTES} minutes.',
+            settings.DEFAULT_FROM_EMAIL,
+            [user.email],
+            fail_silently=False
+        )
+
+    except Exception:
+        request.session.pop('pending_user_otp', None)
+
+        messages.error(
+            request,
+            "Unable to send the verification code. Please try again."
+        )
+        return redirect('user_login_page')
+
+    messages.success(
+        request,
+        "A verification code has been sent to your registered email."
+    )
+
+    return redirect('verify_user_otp')
+
+
+
+def verify_user_otp(request):
+    pending = request.session.get('pending_user_otp')
+
+    if not pending:
+        messages.error(request, "Please sign in first.")
+        return redirect('user_login_page')
+
+    if request.method == "POST":
+        otp_entered = request.POST.get('otp', '').strip()
+
+        if timezone.now().timestamp() > pending['expires_at']:
+            request.session.pop('pending_user_otp', None)
+            messages.error(
+                request,
+                "The verification code has expired. Please sign in again."
+            )
+            return redirect('user_login_page')
+
+        if pending['attempts'] >= 5:
+            request.session.pop('pending_user_otp', None)
+            messages.error(
+                request,
+                "Too many incorrect attempts. Please sign in again."
+            )
+            return redirect('user_login_page')
+
+        if not otp_entered.isdigit() or len(otp_entered) != 6:
+            pending['attempts'] += 1
+            request.session['pending_user_otp'] = pending
+            messages.error(request, "Enter a valid six-digit code.")
+            return redirect('verify_user_otp')
+
+        entered_hash = hashlib.sha256(otp_entered.encode()).hexdigest()
+
+        if not secrets.compare_digest(
+            entered_hash,
+            pending['otp_hash']
+        ):
+            pending['attempts'] += 1
+            request.session['pending_user_otp'] = pending
+
+            if pending['attempts'] >= 5:
+                request.session.pop('pending_user_otp', None)
+                messages.error(
+                    request,
+                    "Too many incorrect attempts. Please sign in again."
+                )
+                return redirect('user_login_page')
+
+            messages.error(request, "Incorrect verification code.")
+            return redirect('verify_user_otp')
+
+        user = RegisterDB.objects.filter(
+            username=pending['username'],
+            is_active=True
+        ).first()
+
+        if not user:
+            request.session.flush()
+            messages.error(request, "Your account is unavailable.")
+            return redirect('user_login_page')
+
         request.session.flush()
         request.session['Username'] = user.username
+
+        messages.success(request, "Login successful!")
         return redirect('front_page')
 
-    messages.error(request, "Invalid username or password. Please try again.")
-    return redirect('user_login_page')
+    return render(request, "User_OTP_Verification.html")
 
 
 def reg_page(request):
@@ -214,7 +417,7 @@ def reg_save(request):
         username=u_name,
         email=mail,
         phone=mob,
-        password=pwd
+        password=make_password(pwd)
     )
 
     messages.success(request, "Registration successful. Please sign in.")
@@ -491,3 +694,23 @@ def category_page(request, c_id):
         'posts': posts,
         'user': user
     })
+@require_POST
+def delete_post(request, post_id):
+    username = request.session.get('Username')
+
+    if not username:
+        messages.error(request, "Please log in to continue.")
+        return redirect('user_login_page')
+
+    user = get_object_or_404(RegisterDB, username=username)
+    post = get_object_or_404(Post, id=post_id)
+
+    # Allow deletion only by the post owner
+    if post.user != user:
+        messages.error(request, "You are not allowed to delete this post.")
+        return redirect('front_page')
+
+    post.delete()
+
+    messages.success(request, "Your post has been deleted successfully.")
+    return redirect('profile_page')

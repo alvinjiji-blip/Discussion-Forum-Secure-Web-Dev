@@ -1,0 +1,206 @@
+
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forum | Verify Login</title>
+
+    <link href="https://fonts.googleapis.com/css?family=Lato:300,400,700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: 'Lato', sans-serif;
+            background: linear-gradient(-45deg, #080c1f, #151044, #102c50, #241044);
+            background-size: 300% 300%;
+            animation: gradientMove 7s ease infinite;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 25px 15px;
+        }
+
+        @keyframes gradientMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .otp-card {
+            width: 100%;
+            max-width: 430px;
+            padding: 42px 32px;
+            background: rgba(12, 17, 40, 0.88);
+            backdrop-filter: blur(18px);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 22px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+            color: white;
+            text-align: center;
+            animation: appear 0.6s ease both;
+        }
+
+        @keyframes appear {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            font-size: 34px;
+            letter-spacing: 3px;
+            margin: 0 0 12px;
+            color: white;
+        }
+
+        h2 {
+            font-size: 24px;
+            margin-bottom: 12px;
+        }
+
+        .description {
+            color: #aeb8d5;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 28px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        input {
+            width: 100%;
+            height: 55px;
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 11px;
+            background: rgba(255,255,255,0.07);
+            color: white;
+            text-align: center;
+            font-size: 23px;
+            letter-spacing: 9px;
+            outline: none;
+            padding: 10px;
+        }
+
+        input:focus {
+            border-color: #8875ff;
+            box-shadow: 0 0 0 3px rgba(136,117,255,0.15);
+        }
+
+        input::placeholder {
+            color: #8490ad;
+            letter-spacing: 5px;
+        }
+
+        button {
+            width: 100%;
+            height: 54px;
+            border: none;
+            border-radius: 11px;
+            background: linear-gradient(120deg, #5744d6, #8871ff);
+            color: white;
+            font-size: 15px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: 0.25s;
+        }
+
+        button:hover {
+            background: linear-gradient(120deg, #725ef0, #a18eff);
+            transform: translateY(-2px);
+        }
+
+        .alert {
+            padding: 11px;
+            margin-bottom: 18px;
+            border-radius: 8px;
+            font-size: 14px;
+            background: rgba(220,53,69,0.15);
+            color: #ff9ca6;
+            border: 1px solid rgba(220,53,69,0.3);
+        }
+
+        .success {
+            background: rgba(25,135,84,0.15);
+            color: #8ce0b5;
+            border-color: rgba(25,135,84,0.3);
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 23px;
+            color: #c4cbe0;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .back-link:hover {
+            color: white;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="otp-card">
+
+    <h1>FORUM</h1>
+    <h2>Verify Your Login</h2>
+
+    <p class="description">
+        A six-digit verification code has been sent to your registered email address.
+        Enter the code below to complete your login.
+    </p>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert {% if message.tags == 'success' %}success{% endif %}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <form method="POST" action="{% url 'verify_user_otp' %}">
+        {% csrf_token %}
+
+        <div class="form-group">
+            <input
+                type="text"
+                name="otp"
+                placeholder="------"
+                maxlength="6"
+                minlength="6"
+                pattern="[0-9]{6}"
+                inputmode="numeric"
+                autocomplete="one-time-code"
+                required
+                autofocus
+            >
+        </div>
+
+        <button type="submit">VERIFY & LOGIN</button>
+    </form>
+
+    <a href="{% url 'user_login_page' %}" class="back-link">
+        Back to Login
+    </a>
+
+</div>
+
+</body>
+</html>

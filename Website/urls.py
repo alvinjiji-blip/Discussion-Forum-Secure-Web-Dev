@@ -20,4 +20,6 @@ urlpatterns = [
     path('save_request/', views.save_request, name='save_request'),
     path('category_page/<int:c_id>/', views.category_page, name='category_page'),
     path('add_reply/<int:comment_id>/', views.add_reply, name='add_reply'),
+    path('verify-user-otp/', views.verify_user_otp, name='verify_user_otp'),
+    path('delete-post/<int:post_id>/', views.delete_post, name='delete_post'),
 ]

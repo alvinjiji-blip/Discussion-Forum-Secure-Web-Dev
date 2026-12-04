@@ -4,7 +4,8 @@ import hashlib
 
 from functools import wraps
 from datetime import timedelta
-
+from django.core.mail import send_mail
+from django.conf import settings
 from django.shortcuts import render, redirect, get_object_or_404
 from django.utils.datastructures import MultiValueDictKeyError
 from django.core.files.storage import FileSystemStorage
@@ -258,10 +259,6 @@ def delete_category(request, c_id):
     messages.success(request, "Category deleted successfully.")
     return redirect(display_category)
 
-
-
-
-
 @admin_required
 def delete_user(request, user_id):
 
@@ -323,36 +320,217 @@ def admin_login_page(request):
     return render(request, "Admin_Login.html")
 
 
+
 def admin_login(request):
-    if request.method == "POST":
+    if request.method != "POST":
+        return redirect('admin_login_page')
 
-        l_name = request.POST.get('lo_mail', '').strip()
-        l_pwd = request.POST.get('lo_pass', '')
+    l_name = request.POST.get('lo_mail', '').strip()
+    l_pwd = request.POST.get('lo_pass', '')
 
-        user = Admin_RegDB.objects.filter(
-            email=l_name,
-            is_active=True
-        ).first()
+    user = Admin_RegDB.objects.filter(
+        email=l_name,
+        is_active=True
+    ).first()
 
-        if user and check_password(l_pwd, user.password):
-
-            request.session.cycle_key()
-
-            request.session['admin_id'] = user.id
-            request.session['admin_role'] = user.role
-
-            return redirect(category_page)
-
+    if not user:
         messages.error(request, "Invalid email or password.")
-        return redirect(admin_login_page)
+        return redirect('admin_login_page')
 
-    return redirect(admin_login_page)
+    # Check whether the account is temporarily locked
+    if user.locked_until and timezone.now() < user.locked_until:
+        remaining_minutes = max(
+            1,
+            int(
+                (user.locked_until - timezone.now()).total_seconds()
+                // 60
+            ) + 1
+        )
 
+        messages.error(
+            request,
+            f"Account temporarily locked. Try again in approximately "
+            f"{remaining_minutes} minutes."
+        )
+        return redirect('admin_login_page')
 
+    # Clear an expired lockout
+    if user.locked_until and timezone.now() >= user.locked_until:
+        user.failed_login_attempts = 0
+        user.locked_until = None
+        user.save(update_fields=[
+            'failed_login_attempts',
+            'locked_until'
+        ])
+
+    # Verify the administrator's password
+    password_valid = check_password(l_pwd, user.password)
+
+    # Handle an incorrect password
+    if not password_valid:
+        user.failed_login_attempts += 1
+
+        if user.failed_login_attempts >= 5:
+            user.locked_until = timezone.now() + timedelta(minutes=15)
+
+            user.save(update_fields=[
+                'failed_login_attempts',
+                'locked_until'
+            ])
+
+            messages.error(
+                request,
+                "Too many incorrect attempts. Your account is locked "
+                "for 15 minutes."
+            )
+        else:
+            user.save(update_fields=['failed_login_attempts'])
+
+            remaining_attempts = 5 - user.failed_login_attempts
+
+            messages.error(
+                request,
+                f"Invalid email or password. "
+                f"{remaining_attempts} attempts remaining."
+            )
+
+        return redirect('admin_login_page')
+
+    # Reset failed attempts after a correct password
+    user.failed_login_attempts = 0
+    user.locked_until = None
+    user.save(update_fields=[
+        'failed_login_attempts',
+        'locked_until'
+    ])
+
+    if not user.email:
+        messages.error(
+            request,
+            "Your administrator account has no email address."
+        )
+        return redirect('admin_login_page')
+
+    # Generate a six-digit OTP
+    otp = str(secrets.randbelow(900000) + 100000)
+
+    # Store only the hashed OTP in the session
+    request.session.cycle_key()
+    request.session['pending_admin_otp'] = {
+        'admin_id': user.id,
+        'otp_hash': hashlib.sha256(otp.encode()).hexdigest(),
+        'expires_at': (
+            timezone.now() +
+            timedelta(minutes=settings.OTP_EXPIRY_MINUTES)
+        ).timestamp(),
+        'attempts': 0
+    }
+
+    # Send OTP to the administrator's registered email
+    try:
+        send_mail(
+            'Discussion Forum - Admin Login Verification',
+            f'Your administrator login code is {otp}. '
+            f'It expires in {settings.OTP_EXPIRY_MINUTES} minutes.',
+            settings.DEFAULT_FROM_EMAIL,
+            [user.email],
+            fail_silently=False
+        )
+    except Exception:
+        request.session.pop('pending_admin_otp', None)
+
+        messages.error(
+            request,
+            "Unable to send the verification code. Please try again."
+        )
+        return redirect('admin_login_page')
+
+    messages.success(
+        request,
+        "A verification code has been sent to your registered email."
+    )
+
+    return redirect('verify_admin_otp')
 # -----------------------------------------
 # ADMIN REGISTRATION
 # INVITATION-ONLY REGISTRATION
 # -----------------------------------------
+
+
+def verify_admin_otp(request):
+    pending = request.session.get('pending_admin_otp')
+
+    if not pending:
+        messages.error(request, "Please log in first.")
+        return redirect('admin_login_page')
+
+    if request.method == "POST":
+        otp_entered = request.POST.get('otp', '').strip()
+
+        if timezone.now().timestamp() > pending['expires_at']:
+            request.session.pop('pending_admin_otp', None)
+            messages.error(
+                request,
+                "The verification code has expired. Please log in again."
+            )
+            return redirect('admin_login_page')
+
+        if pending['attempts'] >= 5:
+            request.session.pop('pending_admin_otp', None)
+            messages.error(
+                request,
+                "Too many incorrect attempts. Please log in again."
+            )
+            return redirect('admin_login_page')
+
+        if not otp_entered.isdigit() or len(otp_entered) != 6:
+            pending['attempts'] += 1
+            request.session['pending_admin_otp'] = pending
+            messages.error(request, "Enter a valid six-digit code.")
+            return redirect('verify_admin_otp')
+
+        entered_hash = hashlib.sha256(otp_entered.encode()).hexdigest()
+
+        if not secrets.compare_digest(
+            entered_hash,
+            pending['otp_hash']
+        ):
+            pending['attempts'] += 1
+            request.session['pending_admin_otp'] = pending
+
+            if pending['attempts'] >= 5:
+                request.session.pop('pending_admin_otp', None)
+                messages.error(
+                    request,
+                    "Too many incorrect attempts. Please log in again."
+                )
+                return redirect('admin_login_page')
+
+            messages.error(request, "Incorrect verification code.")
+            return redirect('verify_admin_otp')
+
+        admin = Admin_RegDB.objects.filter(
+            id=pending['admin_id'],
+            is_active=True
+        ).first()
+
+        if not admin:
+            request.session.flush()
+            messages.error(
+                request,
+                "Your administrator account is unavailable."
+            )
+            return redirect('admin_login_page')
+
+        request.session.flush()
+        request.session['admin_id'] = admin.id
+        request.session['admin_role'] = admin.role
+
+        messages.success(request, "Admin login successful!")
+        return redirect('category_page')
+
+    return render(request, "Admin_OTP_Verification.html")
+
 
 def admin_reg_page(request):
     return render(request, "Admin_Reg.html")

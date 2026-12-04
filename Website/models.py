@@ -12,7 +12,8 @@ class RegisterDB(models.Model):
     is_active = models.BooleanField(default=True)
     profile_image = models.ImageField(upload_to='profile_images/', blank=True, null=True)
     cover_photo = models.ImageField(upload_to='cover_photos/', blank=True, null=True)
-
+    failed_login_attempts = models.PositiveIntegerField(default=0)
+    locked_until = models.DateTimeField(null=True, blank=True)      
     def __str__(self):
         return self.username
 

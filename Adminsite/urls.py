@@ -31,4 +31,5 @@ urlpatterns = [
     path('audit_logs/', views.audit_logs, name='audit_logs'),
     path('toggle_admin_status/<int:admin_id>/', views.toggle_admin_status, name='toggle_admin_status'),
     path('delete_admin/<int:admin_id>/', views.delete_admin, name='delete_admin'),
+    path('verify-admin-otp/', views.verify_admin_otp, name='verify_admin_otp'),
 ]

@@ -19,7 +19,9 @@ class Admin_RegDB(models.Model):
     )
 
     is_active = models.BooleanField(default=True)
-
+    # Login attempt protection
+    failed_login_attempts = models.PositiveIntegerField(default=0)
+    locked_until = models.DateTimeField(null=True, blank=True)
     def __str__(self):
         return f"{self.email} ({self.role})"
 
