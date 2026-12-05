@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 {% load static %}
 <html lang="en">
@@ -10,34 +9,42 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
+    <!-- Unique typography for Audit Logs -->
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Rajdhani:wght@500;600;700&family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: Arial, sans-serif;
+            font-family: 'Lato', sans-serif;
         }
 
         body {
             min-height: 100vh;
-            background: #f5f7fb;
+            background: #edf2ef;
+            color: #172f2d;
         }
 
+        /* Navbar */
         .navbar {
             position: relative;
-            background: #172554;
+            background: #102f2d;
             color: white;
-            padding: 17px 25px;
+            padding: 21px 25px;
             display: flex;
             justify-content: center;
             align-items: center;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+            box-shadow: 0 5px 20px rgba(16, 47, 45, 0.18);
         }
 
         .navbar h3 {
             margin: 0;
-            font-size: 23px;
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 29px;
             font-weight: 700;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
         }
 
         .login-btn {
@@ -45,41 +52,45 @@
             right: 25px;
             top: 50%;
             transform: translateY(-50%);
-            background: white;
-            color: #172554;
-            padding: 9px 15px;
-            border-radius: 7px;
+            background: #d7f36a;
+            color: #183b35;
+            padding: 10px 17px;
+            border-radius: 6px;
             text-decoration: none;
-            font-size: 13px;
-            font-weight: 600;
+            font-size: 12px;
+            font-weight: 900;
+            transition: 0.25s ease;
         }
 
         .login-btn:hover {
-            background: #dbeafe;
-            color: #1d4ed8;
+            background: #ffffff;
+            color: #102f2d;
         }
 
+        /* Main Layout */
         .main-layout {
             display: flex;
-            min-height: calc(100vh - 62px);
+            min-height: calc(100vh - 65px);
         }
 
+        /* Sidebar */
         .left-sidebar {
             width: 250px;
             min-width: 250px;
-            background: #ffffff;
+            background: #173c38;
             padding: 35px 18px;
-            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.04);
-            border-right: 1px solid #e8edf3;
+            border-right: 1px solid #28534c;
+            box-shadow: 3px 0 16px rgba(16, 47, 45, 0.08);
         }
 
         .sidebar-heading {
-            color: #94a3b8;
-            font-size: 11px;
+            color: #a9c5b9;
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 14px;
             font-weight: 700;
-            letter-spacing: 1.2px;
+            letter-spacing: 2px;
             text-transform: uppercase;
-            margin: 0 0 18px 10px;
+            margin: 0 0 22px 10px;
         }
 
         .sidebar-menu {
@@ -95,60 +106,90 @@
             width: 100%;
             padding: 13px 14px;
             background: transparent;
-            color: #475569;
+            color: #d2e0d9;
             border: 1px solid transparent;
-            border-radius: 8px;
+            border-radius: 7px;
             text-decoration: none;
-            font-size: 14px;
-            font-weight: 600;
+            font-size: 13px;
+            font-weight: 700;
             transition: all 0.25s ease;
         }
 
         .sidebar-menu a i {
             width: 19px;
             text-align: center;
-            font-size: 16px;
-            color: #64748b;
+            font-size: 15px;
+            color: #c4e76b;
         }
 
         .sidebar-menu a:hover {
-            background: #eff6ff;
-            color: #2563eb;
-            border-color: #dbeafe;
-            transform: translateX(3px);
+            background: #28534c;
+            color: #ffffff;
+            border-color: #527568;
+            transform: translateX(4px);
         }
 
         .sidebar-menu a:hover i {
-            color: #2563eb;
+            color: #e2ff83;
         }
 
+        .sidebar-menu a.active {
+            background: #c4e76b;
+            color: #173c38;
+            border-color: #c4e76b;
+        }
+
+        .sidebar-menu a.active i {
+            color: #173c38;
+        }
+
+        /* Content */
         .content-area {
             flex: 1;
             min-width: 0;
-            padding: 30px;
+            padding: 32px;
         }
 
         .content-box {
-            background: white;
-            padding: 30px;
+            background: #ffffff;
+            padding: 35px;
             border-radius: 12px;
-            box-shadow: 0 8px 25px rgba(30, 41, 59, 0.08);
-            border: 1px solid #e2e8f0;
+            box-shadow: 0 14px 40px rgba(23, 60, 56, 0.09);
+            border: 1px solid #dce8df;
+            border-top: 5px solid #c4e76b;
             width: 100%;
             animation: fadeIn 0.5s ease;
         }
 
         .content-box h2 {
-            color: #1e293b;
-            font-size: 25px;
-            font-weight: bold;
-            margin-bottom: 10px;
+            color: #153c37;
+            font-family: 'Archivo Black', sans-serif;
+            font-size: 30px;
+            font-weight: 400;
+            line-height: 1.25;
+            letter-spacing: -1.2px;
+            margin-bottom: 12px;
+        }
+
+        .content-box h2 i {
+            color: #789c58;
+            margin-right: 10px;
+            font-size: 26px;
         }
 
         .description {
-            color: #64748b;
-            margin-bottom: 25px;
+            color: #71877d;
+            margin-bottom: 29px;
             font-size: 14px;
+            font-weight: 700;
+            line-height: 1.7;
+        }
+
+        /* Table */
+        .table-responsive {
+            border: 1px solid #dce8df;
+            border-radius: 8px;
+            overflow-x: auto;
         }
 
         .table {
@@ -157,42 +198,69 @@
         }
 
         .table thead th {
-            background: #172554;
-            color: white;
-            padding: 14px;
+            background: #173c38;
+            color: #ffffff;
+            padding: 17px 15px;
             white-space: nowrap;
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            border-color: #28534c;
         }
 
         .table tbody td {
-            padding: 13px;
-            color: #334155;
-            background: white;
+            padding: 16px 15px;
+            color: #31534b;
+            background: #ffffff;
+            font-family: 'Lato', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            line-height: 1.6;
+            border-color: #e1ebe4;
         }
 
+        .table tbody tr:nth-child(even) td {
+            background: #f7faf6;
+        }
+
+        .table tbody tr:hover td {
+            background: #edf5e6;
+        }
+
+        /* Action Label */
         .action-label {
             display: inline-block;
-            padding: 6px 10px;
-            border-radius: 6px;
-            background: #eff6ff;
-            color: #1d4ed8;
-            font-size: 12px;
+            padding: 7px 12px;
+            border-radius: 5px;
+            background: #e6f0d2;
+            color: #315b3b;
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 14px;
             font-weight: 700;
+            letter-spacing: 0.5px;
             white-space: nowrap;
         }
 
+        /* Dashboard Button */
         .back-btn {
-            background: #64748b;
+            background: #173c38;
             color: white;
-            padding: 10px 16px;
-            border-radius: 7px;
+            padding: 12px 19px;
+            border-radius: 6px;
             text-decoration: none;
             display: inline-block;
-            margin-top: 20px;
+            margin-top: 24px;
+            font-size: 12px;
+            font-weight: 900;
+            transition: 0.25s ease;
         }
 
         .back-btn:hover {
-            background: #475569;
-            color: white;
+            background: #285c4e;
+            color: #e5ff9b;
+            transform: translateY(-2px);
         }
 
         @keyframes fadeIn {
@@ -200,12 +268,14 @@
                 opacity: 0;
                 transform: translateY(12px);
             }
+
             to {
                 opacity: 1;
                 transform: translateY(0);
             }
         }
 
+        /* Responsive */
         @media (max-width: 768px) {
             .main-layout {
                 flex-direction: column;
@@ -223,12 +293,21 @@
                 gap: 8px;
             }
 
+            .sidebar-menu a {
+                padding: 12px 10px;
+                font-size: 12px;
+            }
+
             .content-area {
                 padding: 15px;
             }
 
             .content-box {
-                padding: 18px;
+                padding: 22px;
+            }
+
+            .content-box h2 {
+                font-size: 25px;
             }
         }
 
@@ -238,17 +317,25 @@
             }
 
             .navbar h3 {
-                font-size: 19px;
+                font-size: 21px;
             }
 
             .login-btn {
                 right: 10px;
-                font-size: 11px;
+                font-size: 10px;
                 padding: 7px 9px;
             }
 
             .sidebar-menu {
                 grid-template-columns: 1fr;
+            }
+
+            .content-box h2 {
+                font-size: 21px;
+            }
+
+            .description {
+                font-size: 13px;
             }
         }
     </style>
@@ -305,7 +392,7 @@
                         <span>Generate Admin Invitation</span>
                     </a>
 
-                    <a href="{% url 'audit_logs' %}">
+                    <a href="{% url 'audit_logs' %}" class="active">
                         <i class="fa-solid fa-clipboard-list"></i>
                         <span>Audit Logs</span>
                     </a>
