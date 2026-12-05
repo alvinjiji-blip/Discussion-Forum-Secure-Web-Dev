@@ -1,4 +1,3 @@
-
 <!doctype html>
 {% load static %}
 <html lang="en">
@@ -7,437 +6,502 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <link href="https://fonts.googleapis.com/css?family=Lato:300,400,700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
+
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
-    <link rel="stylesheet" href="{% static 'reg/css/style.css' %}">
 
-<style>
-* {
-    box-sizing: border-box;
-}
+    <style>
+        * {
+            box-sizing: border-box;
+        }
 
-body {
-    margin: 0;
-    min-height: 100vh;
-    font-family: 'Lato', sans-serif;
-    background: linear-gradient(135deg, #050505, #171717, #262626);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow-x: hidden;
-    padding: 30px 15px;
-}
+        html, body {
+            margin: 0;
+            min-height: 100%;
+            width: 100%;
+        }
 
-.ftco-section {
-    width: 100%;
-    position: relative;
-    padding: 25px 0;
-}
+        body {
+            background: linear-gradient(135deg, #eef0ff 0%, #f7f5ff 50%, #e9edff 100%);
+            color: #202344;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
 
-.container {
-    max-width: 1100px;
-    margin: auto;
-}
+        .page-shell {
+            min-height: 100vh;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 35px 16px;
+        }
 
-.heading-section {
-    color: #ffffff;
-    font-size: 48px;
-    font-weight: 700;
-    letter-spacing: 6px;
-    margin-bottom: 30px;
-    text-shadow: 0 3px 15px rgba(0, 0, 0, 0.4);
-    animation: fadeDown 0.6s ease both;
-}
+        /* Brand */
+        .brand {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 22px;
+        }
 
-.register-card {
-    position: relative;
-    background: #ffffff;
-    border: 1px solid #e5e7eb;
-    border-radius: 20px;
-    padding: 38px 32px;
-    box-shadow: 0 20px 55px rgba(0, 0, 0, 0.45);
-    animation: cardAppear 0.65s ease both;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
+        .brand-icon {
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #7565f5, #5238bd);
+            color: white;
+            font-size: 21px;
+            box-shadow: 0 6px 15px rgba(92, 70, 207, 0.22);
+        }
 
-.register-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55);
-}
+        .brand-name {
+            font-family: 'Sora', sans-serif;
+            font-size: 27px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            color: #202344;
+        }
 
-.register-card h3 {
-    color: #171717;
-    font-size: 27px;
-    font-weight: 700;
-    margin-bottom: 12px;
-}
+        /* Main registration card */
+        .register-card {
+            width: 100%;
+            max-width: 510px;
+            padding: 36px 40px;
+            background: #ffffff;
+            border: 1px solid rgba(220, 222, 245, 0.9);
+            border-radius: 24px;
+            box-shadow: 0 18px 55px rgba(48, 47, 105, 0.12);
+        }
 
-.subtitle {
-    color: #6b7280;
-    text-align: center;
-    font-size: 14px;
-    margin-bottom: 28px;
-}
+        .register-card h1 {
+            margin: 0;
+            text-align: center;
+            color: #202344;
+            font-family: 'Sora', sans-serif;
+            font-size: 31px;
+            font-weight: 800;
+            letter-spacing: -1.2px;
+        }
 
-.form-group {
-    position: relative;
-    margin-bottom: 19px;
-}
+        .subtitle {
+            margin: 10px 0 27px;
+            text-align: center;
+            color: #777d98;
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            line-height: 1.6;
+        }
 
-.register-card .form-control {
-    width: 100%;
-    height: 52px;
-    border: 1px solid #d1d5db;
-    border-radius: 10px;
-    background: #f9fafb;
-    color: #171717 !important;
-    -webkit-text-fill-color: #171717;
-    padding: 12px 17px;
-    font-size: 15px;
-    outline: none;
-    transition: all 0.25s ease;
-}
+        /* Form fields */
+        .form-group {
+            width: 100%;
+            margin-bottom: 15px;
+            position: relative;
+        }
 
-.register-card .form-control::placeholder {
-    color: #9ca3af;
-    opacity: 1;
-}
+        .form-control {
+            display: block;
+            width: 100%;
+            height: 51px;
+            padding: 0 16px;
+            border: 1px solid #e0e3f0;
+            border-radius: 12px;
+            outline: none;
+            background: #f7f8fc;
+            color: #242743;
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+        }
 
-.register-card .form-control:focus {
-    background: #ffffff;
-    border-color: #0d9488;
-    box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.13);
-    color: #171717 !important;
-    -webkit-text-fill-color: #171717;
-}
+        .form-control::placeholder {
+            color: #858ba2;
+            opacity: 1;
+            font-weight: 400;
+        }
 
-.register-card input:-webkit-autofill,
-.register-card input:-webkit-autofill:hover,
-.register-card input:-webkit-autofill:focus {
-    -webkit-text-fill-color: #171717 !important;
-    caret-color: #171717;
-}
+        .form-control:focus {
+            background: #ffffff;
+            border-color: #7967e8;
+            box-shadow: 0 0 0 3px rgba(121, 103, 232, 0.12);
+            color: #242743;
+        }
 
-.password-input {
-    padding-right: 48px !important;
-}
+        select.form-control {
+            cursor: pointer;
+            color: #343653;
+        }
 
-.field-icon {
-    position: absolute;
-    right: 17px;
-    top: 17px;
-    color: #6b7280;
-    cursor: pointer;
-    z-index: 5;
-    font-size: 17px;
-    transition: color 0.2s ease;
-}
+        select.form-control option {
+            color: #242743;
+            background: #ffffff;
+        }
 
-.field-icon:hover {
-    color: #0d9488;
-}
+        /* Profile photo */
+        .photo-label {
+            display: block;
+            margin: 5px 0 9px;
+            color: #454967;
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+        }
 
-#account_role {
-    color: #171717 !important;
-}
+        .photo-label i {
+            margin-right: 7px;
+            color: #705bd8;
+            font-size: 16px;
+        }
 
-#account_role option {
-    color: #171717;
-    background: #ffffff;
-}
+        .photo-input {
+            height: auto;
+            min-height: 51px;
+            padding: 9px;
+            color: #555b76;
+            font-size: 13px;
+            cursor: pointer;
+        }
 
-.register-card .submit {
-    height: 54px;
-    border: none;
-    border-radius: 10px;
-    background: linear-gradient(120deg, #0f766e, #0d9488);
-    color: #ffffff !important;
-    -webkit-text-fill-color: #ffffff;
-    font-weight: 700;
-    font-size: 16px;
-    letter-spacing: 1px;
-    cursor: pointer;
-    transition: all 0.25s ease;
-}
+        .photo-input::file-selector-button {
+            margin-right: 12px;
+            padding: 8px 13px;
+            border: none;
+            border-radius: 8px;
+            background: #eeeaff;
+            color: #5846bd;
+            font-family: 'Inter', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+        }
 
-.register-card .submit:hover {
-    background: linear-gradient(120deg, #0d9488, #14b8a6);
-    transform: translateY(-2px);
-    box-shadow: 0 8px 22px rgba(13, 148, 136, 0.25);
-}
+        /* Password field */
+        .password-group .form-control {
+            padding-right: 48px;
+        }
 
-.checkbox-wrap {
-    color: #4b5563;
-    font-size: 14px;
-    cursor: pointer;
-}
+        .toggle-password {
+            position: absolute;
+            right: 17px;
+            top: 17px;
+            z-index: 2;
+            color: #777d98;
+            font-size: 16px;
+            cursor: pointer;
+        }
 
-.checkbox-wrap input {
-    accent-color: #0d9488;
-    margin-right: 6px;
-}
+        .toggle-password:hover {
+            color: #604bc8;
+        }
 
-.divider-text {
-    color: #9ca3af;
-    text-align: center;
-    font-size: 14px;
-    margin: 23px 0 18px;
-}
+        /* Invitation field */
+        #invitation-field {
+            display: none;
+        }
 
-.secondary-btn {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-    height: 49px;
-    border: 1px solid #d1d5db;
-    border-radius: 10px;
-    background: #ffffff;
-    color: #374151;
-    font-size: 15px;
-    font-weight: 600;
-    text-decoration: none;
-    transition: all 0.25s ease;
-}
+        /* Messages */
+        .message-box {
+            margin-bottom: 16px;
+            padding: 12px 14px;
+            border-radius: 10px;
+            background: #f1efff;
+            color: #5545ad;
+            font-family: 'Inter', sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+        }
 
-.secondary-btn:hover {
-    background: #f0fdfa;
-    border-color: #0d9488;
-    color: #0f766e;
-    transform: translateY(-2px);
-    text-decoration: none;
-}
+        .message-box.success {
+            background: #e9f8ef;
+            color: #207348;
+        }
 
-.photo-label {
-    display: block;
-    color: #4b5563;
-    font-size: 14px;
-    margin-bottom: 9px;
-}
+        /* Create account button */
+        .submit {
+            height: 52px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(110deg, #7564ed, #553bbd);
+            color: #ffffff;
+            font-family: 'Sora', sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            cursor: pointer;
+            box-shadow: 0 7px 17px rgba(91, 67, 196, 0.20);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
 
-.photo-input {
-    height: auto !important;
-    padding: 12px !important;
-    color: #4b5563 !important;
-    -webkit-text-fill-color: #4b5563 !important;
-}
+        .submit:hover {
+            color: #ffffff;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 22px rgba(91, 67, 196, 0.28);
+        }
 
-.message-box {
-    padding: 12px;
-    margin-bottom: 18px;
-    border-radius: 9px;
-    font-size: 14px;
-    text-align: center;
-    background: #fef2f2;
-    border: 1px solid #fecaca;
-    color: #b91c1c;
-}
+        /* Sign in section */
+        .divider-text {
+            margin: 22px 0 12px;
+            text-align: center;
+            color: #858ba2;
+            font-family: 'Inter', sans-serif;
+            font-size: 13px;
+            font-weight: 500;
+        }
 
-.message-box.success {
-    background: #ecfdf5;
-    border-color: #a7f3d0;
-    color: #047857;
-}
+        .secondary-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            min-height: 46px;
+            border: 1px solid #e3e0fa;
+            border-radius: 11px;
+            background: #f7f6ff;
+            color: #604bc8;
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: 0.2s ease;
+        }
 
-@keyframes cardAppear {
-    from {
-        opacity: 0;
-        transform: translateY(25px) scale(0.97);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-    }
-}
+        .secondary-btn:hover {
+            background: #eeeaff;
+            color: #4936a8;
+            text-decoration: none;
+        }
 
-@keyframes fadeDown {
-    from {
-        opacity: 0;
-        transform: translateY(-18px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
+        .secondary-btn i {
+            margin-right: 9px;
+        }
 
-@media (max-width: 576px) {
-    .heading-section {
-        font-size: 38px;
-    }
+        /* Mobile */
+        @media (max-width: 520px) {
+            .page-shell {
+                justify-content: flex-start;
+                padding: 24px 12px;
+            }
 
-    .register-card {
-        padding: 32px 23px;
-    }
-}
+            .brand {
+                margin-bottom: 17px;
+            }
 
-@media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        transition-duration: 0.01ms !important;
-    }
-}
-</style>
+            .brand-name {
+                font-size: 24px;
+            }
+
+            .register-card {
+                padding: 27px 20px;
+                border-radius: 19px;
+            }
+
+            .register-card h1 {
+                font-size: 25px;
+            }
+
+            .subtitle {
+                font-size: 13px;
+                margin-bottom: 23px;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-<section class="ftco-section">
-    <div class="container">
+<div class="page-shell">
 
-        <div class="row justify-content-center">
-            <div class="col-md-6 text-center mb-4">
-                <h2 class="heading-section">FORUM</h2>
-            </div>
-        </div>
+    
 
-        <div class="row justify-content-center">
-            <div class="col-md-6 col-lg-4">
+    <div class="register-card">
 
-                <div class="register-card">
+        <h1>CREATE ACCOUNT</h1>
+        <p class="subtitle">Join the community and start connecting.</p>
 
-                    <h1 class="text-center">CREATE ACCOUNT</h1>
-                    <p class="subtitle">Join the community and start connecting.</p>
-
-                    <!-- Display error and success messages -->
-                    {% if messages %}
-                        {% for message in messages %}
-                            <div class="message-box {% if message.tags == 'success' %}success{% endif %}">
-                                {{ message }}
-                            </div>
-                        {% endfor %}
-                    {% endif %}
-
-                    <form action="{% url 'reg_save' %}"
-                          class="signin-form"
-                          method="post"
-                          enctype="multipart/form-data"
-                          autocomplete="off">
-
-                        {% csrf_token %}
-
-                        <div class="form-group">
-                            <input type="text" class="form-control"
-                                   placeholder="Name" name="reg_name" required>
-                        </div>
-
-                        <div class="form-group">
-                            <input type="text" class="form-control"
-                                   placeholder="Username" name="reg_uname" required>
-                        </div>
-
-                        <div class="form-group">
-                            <input type="email" class="form-control"
-                                   placeholder="Email Address" name="reg_mail" required>
-                        </div>
-
-                        <div class="form-group">
-                            <input type="tel" class="form-control"
-                                   placeholder="Mobile Number" name="reg_mob" required>
-                        </div>
-                        <!-- Select Account Type -->
-<div class="form-group">
-    <select class="form-control" name="account_role"
-            id="account_role" required>
-        <option value="USER" selected>Register as User</option>
-        <option value="ADMIN">Register as Admin</option>
-    </select>
-</div>
-
-<!-- Invitation Code: only required for Admin -->
-<div class="form-group" id="invitation-field" style="display: none;">
-    <input
-        type="text"
-        class="form-control"
-        name="invitation_code"
-        id="invitation_code"
-        placeholder="Enter Admin Invitation Code">
-</div>
-                        <!-- Profile photo upload -->
-                        <div class="form-group">
-                            <label for="reg_profile_image" class="photo-label">
-                                <i class="fa fa-camera"></i> Add Profile Photo
-                            </label>
-
-                            <input
-                                type="file"
-                                class="form-control photo-input"
-                                name="reg_profile_image"
-                                id="reg_profile_image"
-                                accept="image/*"
-                            >
-                        </div>
-
-                        <div class="form-group">
-                            <input id="password-field"
-                                   type="password"
-                                   class="form-control password-input"
-                                   placeholder="Password"
-                                   name="reg_pass"
-                                   required>
-
-                            <span class="fa fa-fw fa-eye field-icon toggle-password"></span>
-                        </div>
-
-                        <div class="form-group">
-                            <button type="submit" class="form-control submit">
-                                CREATE ACCOUNT
-                            </button>
-                        </div>
-
-                    </form>
-
-                    <p class="divider-text">— Already a Member? —</p>
-
-                    <div class="form-group mb-0">
-                        <a href="{% url 'user_login_page' %}" class="secondary-btn">
-                            <i class="fa fa-sign-in" style="margin-right: 9px;"></i>
-                            Sign In
-                        </a>
-                    </div>
-
+        {% if messages %}
+            {% for message in messages %}
+                <div class="message-box {% if message.tags == 'success' %}success{% endif %}">
+                    {{ message }}
                 </div>
+            {% endfor %}
+        {% endif %}
 
+        <form action="{% url 'reg_save' %}"
+              class="signin-form"
+              method="post"
+              enctype="multipart/form-data"
+              autocomplete="off"
+              novalidate>
+
+            {% csrf_token %}
+
+            <div class="form-group">
+                <input type="text"
+                       class="form-control"
+                       placeholder="Name"
+                       name="reg_name"
+                       autocomplete="name"
+                       required>
             </div>
+
+            <div class="form-group">
+                <input type="text"
+                       class="form-control"
+                       id="reg_uname"
+                       placeholder="Username"
+                       name="reg_uname"
+                       autocomplete="nickname"
+                       autocapitalize="none"
+                       spellcheck="false"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <input type="email"
+                       class="form-control"
+                       id="reg_mail"
+                       placeholder="Gmail Address"
+                       name="reg_mail"
+                       pattern="[A-Za-z0-9._%+-]+@gmail\.com"
+                       title="Please enter a valid Gmail address ending in @gmail.com"
+                       autocomplete="email"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <input type="tel"
+                       class="form-control"
+                       id="reg_mob"
+                       placeholder="10-digit Mobile Number"
+                       name="reg_mob"
+                       inputmode="numeric"
+                       pattern="[0-9]{10}"
+                       minlength="10"
+                       maxlength="10"
+                       title="Enter exactly 10 digits"
+                       autocomplete="tel"
+                       required>
+            </div>
+
+            <!-- Select Account Type -->
+            <div class="form-group">
+                <select class="form-control"
+                        name="account_role"
+                        id="account_role"
+                        required>
+                    <option value="USER" selected>Register as User</option>
+                    <option value="ADMIN">Register as Admin</option>
+                </select>
+            </div>
+
+            <!-- Invitation Code: only required for Admin -->
+            <div class="form-group" id="invitation-field">
+                <input type="text"
+                       class="form-control"
+                       name="invitation_code"
+                       id="invitation_code"
+                       placeholder="Enter Admin Invitation Code"
+                       autocomplete="off">
+            </div>
+
+            <!-- Profile photo upload -->
+            <div class="form-group">
+                <label for="reg_profile_image" class="photo-label">
+                    <i class="fa fa-camera"></i> Add Profile Photo
+                </label>
+
+                <input type="file"
+                       class="form-control photo-input"
+                       name="reg_profile_image"
+                       id="reg_profile_image"
+                       accept="image/*">
+            </div>
+
+            <!-- Password -->
+            <div class="form-group password-group">
+                <input id="password-field"
+                       type="password"
+                       class="form-control password-input"
+                       placeholder="Password (minimum 10 characters)"
+                       name="reg_pass"
+                       minlength="10"
+                       autocomplete="new-password"
+                       title="Use at least 10 characters with uppercase and lowercase letters, a number and a special character."
+                       required>
+
+                <span class="fa fa-fw fa-eye field-icon toggle-password"
+                      role="button"
+                      aria-label="Show or hide password"
+                      tabindex="0"></span>
+            </div>
+
+            <div class="form-group">
+                <button type="submit" class="form-control submit">
+                    CREATE ACCOUNT
+                </button>
+            </div>
+
+        </form>
+
+        <p class="divider-text">Already a Member?</p>
+
+        <div class="form-group" style="margin-bottom: 0;">
+            <a href="{% url 'user_login_page' %}" class="secondary-btn">
+                <i class="fa fa-sign-in"></i>
+                Sign In
+            </a>
         </div>
 
     </div>
-</section>
+</div>
 
 <script>
-    document.querySelector('.toggle-password').addEventListener('click', function () {
-        var passwordField = document.querySelector('#password-field');
+    const passwordToggle = document.querySelector('.toggle-password');
+    const passwordField = document.querySelector('#password-field');
 
+    function togglePasswordVisibility() {
         if (passwordField.type === 'password') {
             passwordField.type = 'text';
-            this.classList.remove('fa-eye');
-            this.classList.add('fa-eye-slash');
+            passwordToggle.classList.remove('fa-eye');
+            passwordToggle.classList.add('fa-eye-slash');
         } else {
             passwordField.type = 'password';
-            this.classList.remove('fa-eye-slash');
-            this.classList.add('fa-eye');
+            passwordToggle.classList.remove('fa-eye-slash');
+            passwordToggle.classList.add('fa-eye');
+        }
+    }
+
+    passwordToggle.addEventListener('click', togglePasswordVisibility);
+
+    passwordToggle.addEventListener('keydown', function(event) {
+        if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            togglePasswordVisibility();
         }
     });
-const roleSelect = document.getElementById('account_role');
-const invitationField = document.getElementById('invitation-field');
-const invitationInput = document.getElementById('invitation_code');
 
-roleSelect.addEventListener('change', function () {
-    if (this.value === 'ADMIN') {
-        invitationField.style.display = 'block';
-        invitationInput.required = true;
-    } else {
-        invitationField.style.display = 'none';
-        invitationInput.required = false;
-        invitationInput.value = '';
-    }
-});
+    const roleSelect = document.getElementById('account_role');
+    const invitationField = document.getElementById('invitation-field');
+    const invitationInput = document.getElementById('invitation_code');
+
+    roleSelect.addEventListener('change', function () {
+        if (this.value === 'ADMIN') {
+            invitationField.style.display = 'block';
+            invitationInput.required = true;
+        } else {
+            invitationField.style.display = 'none';
+            invitationInput.required = false;
+            invitationInput.value = '';
+        }
+    });
 </script>
-
-<script src="{% static 'reg/js/jquery.min.js' %}"></script>
-<script src="{% static 'reg/js/popper.js' %}"></script>
-<script src="{% static 'reg/js/bootstrap.min.js' %}"></script>
-<script src="{% static 'reg/js/main.js' %}"></script>
 
 </body>
 </html>

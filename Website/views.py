@@ -1,4 +1,4 @@
-
+import re
 import hashlib
 import secrets
 import os
@@ -15,6 +15,8 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.http import JsonResponse
 from django.conf import settings
 from django.contrib import messages
+from django.core.validators import validate_email
+from django.core.exceptions import ValidationError
 
 from Adminsite.models import Admin_RegDB, AdminInvitation
 
@@ -313,6 +315,77 @@ def reg_page(request):
     return render(request, "User_Registrationpage.html")
 
 
+def valid_gmail(email):
+    try:
+        validate_email(email)
+        return email.lower().endswith('@gmail.com')
+    except ValidationError:
+        return False
+
+
+def password_errors(password, username='', email='', phone=''):
+    errors = []
+
+    if len(password) < 10:
+        errors.append("Password must contain at least 10 characters.")
+
+    if not re.search(r'[A-Z]', password):
+        errors.append("Password must contain at least one uppercase letter.")
+
+    if not re.search(r'[a-z]', password):
+        errors.append("Password must contain at least one lowercase letter.")
+
+    if not re.search(r'[0-9]', password):
+        errors.append("Password must contain at least one number.")
+
+    if not re.search(r'[^A-Za-z0-9]', password):
+        errors.append("Password must contain at least one special character.")
+
+    if re.search(r'(.)\1{3,}', password):
+        errors.append("Password must not contain four or more repeated characters.")
+
+    common_passwords = [
+        'password', 'password123', '12345678',
+        'qwerty', 'qwerty123', 'admin123',
+        'letmein', 'welcome123'
+    ]
+
+    if any(item in password.lower() for item in common_passwords):
+        errors.append("This password is too common. Choose a stronger password.")
+
+    sequences = [
+        '0123', '1234', '2345', '3456', '4567',
+        '5678', '6789', '9876', '8765', '7654',
+        '6543', '5432', '4321',
+        'abcd', 'bcde', 'cdef', 'defg',
+        'dcba', 'edcb', 'fedc'
+    ]
+
+    if any(sequence in password.lower() for sequence in sequences):
+        errors.append("Password must not contain predictable sequences.")
+
+    if username and len(username) >= 3:
+        if username.lower() in password.lower():
+            errors.append("Password must not contain your username.")
+
+    if email:
+        email_name = email.split('@')[0].lower()
+        if len(email_name) >= 3 and email_name in password.lower():
+            errors.append("Password must not contain your email username.")
+
+    if phone and len(phone) == 10 and phone.isdigit():
+        for i in range(len(phone) - 3):
+            number_sequence = phone[i:i + 4]
+
+            if number_sequence in password:
+                errors.append(
+                    "Password must not contain four-digit sequences from your phone number."
+                )
+                break
+
+    return errors
+
+
 def reg_save(request):
     if request.method != "POST":
         return redirect('reg_page')
@@ -325,7 +398,8 @@ def reg_save(request):
     mail = request.POST.get('reg_mail', '').strip()
     pwd = request.POST.get('reg_pass', '')
 
-    # Reject unexpected role values
+    errors = []
+
     if account_role not in ['USER', 'ADMIN']:
         messages.error(request, "Invalid account type selected.")
         return redirect('reg_page')
@@ -335,15 +409,26 @@ def reg_save(request):
 
         invitation_code = request.POST.get('invitation_code', '').strip()
 
-        if not mail or not pwd or not invitation_code:
-            messages.error(
-                request,
-                "Please enter your email, password and admin invitation code."
-            )
-            return redirect('reg_page')
+        if not mail:
+            errors.append("Please enter your Gmail address.")
 
-        if Admin_RegDB.objects.filter(email=mail).exists():
-            messages.error(request, "An administrator with this email already exists.")
+        elif not valid_gmail(mail):
+            errors.append("Please enter a valid Gmail address ending in @gmail.com.")
+
+        if not pwd:
+            errors.append("Please enter a password.")
+        else:
+            errors.extend(password_errors(pwd, email=mail))
+
+        if not invitation_code:
+            errors.append("Please enter your admin invitation code.")
+
+        if Admin_RegDB.objects.filter(email__iexact=mail).exists() and mail:
+            errors.append("An administrator with this email already exists.")
+
+        if errors:
+            for error in errors:
+                messages.error(request, error)
             return redirect('reg_page')
 
         code_hash = hashlib.sha256(
@@ -372,10 +457,10 @@ def reg_save(request):
                     is_active=True
                 ).count()
 
-                if admin_count >= 4:
+                if admin_count >= 3:
                     messages.error(
                         request,
-                        "The maximum of 4 active Standard Admin accounts has been reached."
+                        "The maximum of 3 active Standard Admin accounts has been reached."
                     )
                     return redirect('reg_page')
 
@@ -404,14 +489,70 @@ def reg_save(request):
             return redirect('reg_page')
 
     # NORMAL USER REGISTRATION
-    if not f_name or not u_name or not pwd:
-        messages.error(request, "Please fill in all required fields.")
+
+    # Required fields
+    if not f_name:
+        errors.append("Please enter your full name.")
+
+    if not u_name:
+        errors.append("Please enter a username.")
+
+    if not mob:
+        errors.append("Please enter your mobile number.")
+
+    if not mail:
+        errors.append("Please enter your Gmail address.")
+
+    if not pwd:
+        errors.append("Please enter a password.")
+
+    # Full name: letters, spaces, apostrophes and hyphens only
+    if f_name and not re.fullmatch(r"[A-Za-z]+(?:[ '-][A-Za-z]+)*", f_name):
+        errors.append(
+            "Full name must contain letters only. Numbers and other symbols are not allowed."
+        )
+
+    # Username: letters are required; numbers are allowed
+    if u_name and not re.fullmatch(r'(?=.*[A-Za-z])[A-Za-z0-9_.-]+', u_name):
+        errors.append(
+            "Username must contain at least one letter. Numbers, dots, underscores and hyphens are allowed."
+        )
+
+    # Check username uniqueness without case sensitivity
+    if u_name and RegisterDB.objects.filter(username__iexact=u_name).exists():
+        errors.append("This username is already taken. Please choose another one.")
+
+    # Gmail validation
+    if mail and not valid_gmail(mail):
+        errors.append("Please enter a valid Gmail address ending in @gmail.com.")
+
+    # Check duplicate email
+    if mail and RegisterDB.objects.filter(email__iexact=mail).exists():
+        errors.append("This Gmail address is already registered.")
+
+    # Phone validation
+    if mob and not re.fullmatch(r'[0-9]{10}', mob):
+        errors.append("Phone number must contain exactly 10 digits.")
+
+    # Password validation
+    if pwd:
+        errors.extend(
+            password_errors(
+                pwd,
+                username=u_name,
+                email=mail,
+                phone=mob
+            )
+        )
+
+    # Display every error together
+    if errors:
+        for error in errors:
+            messages.error(request, error)
+
         return redirect('reg_page')
 
-    if RegisterDB.objects.filter(username=u_name).exists():
-        messages.error(request, "Username already exists.")
-        return redirect('reg_page')
-
+    # Create account only when every validation passes
     RegisterDB.objects.create(
         full_name=f_name,
         username=u_name,
@@ -422,7 +563,6 @@ def reg_save(request):
 
     messages.success(request, "Registration successful. Please sign in.")
     return redirect('user_login_page')
-
 
 def profile_page(request):
     if 'Username' not in request.session:
@@ -714,3 +854,5 @@ def delete_post(request, post_id):
 
     messages.success(request, "Your post has been deleted successfully.")
     return redirect('profile_page')
+def welcome_page(request):
+    return render(request, 'Welcome.html')
