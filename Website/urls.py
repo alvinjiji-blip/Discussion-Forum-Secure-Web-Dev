@@ -1,11 +1,13 @@
+
 from django.urls import path
 from Website import views
 
 urlpatterns = [
 
+    path('', views.welcome_page, name='welcome_page'),
+    path('login-page/', views.user_login_page, name='user_login_page'),
 
     path('front_page/', views.front_page, name="front_page"),
-    path('', views.user_login_page, name="user_login_page"),
     path('reg_page/', views.reg_page, name="reg_page"),
     path('profile_page/', views.profile_page, name="profile_page"),
     path('upload_profile/', views.upload_profile, name='upload_profile'),

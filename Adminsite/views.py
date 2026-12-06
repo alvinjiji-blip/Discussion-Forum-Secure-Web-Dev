@@ -581,10 +581,10 @@ def generate_invitation(request):
         is_active=True
     ).count()
 
-    if admin_count >= 4:
+    if admin_count >= 3:
         messages.error(
             request,
-            "The maximum of 4 Standard Admin accounts has been reached."
+            "The maximum of 3 Standard Admin accounts has been reached."
         )
         return redirect('invitations')
 
@@ -686,10 +686,10 @@ def toggle_admin_status(request, admin_id):
             is_active=True
         ).count()
 
-        if active_count >= 4:
+        if active_count >= 3:
             messages.error(
                 request,
-                "Maximum of 4 active Standard Admins reached."
+                "Maximum of 3 active Standard Admins reached."
             )
             return redirect('admin_management')
 
