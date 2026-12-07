@@ -386,6 +386,7 @@ def password_errors(password, username='', email='', phone=''):
     return errors
 
 
+
 def reg_save(request):
     if request.method != "POST":
         return redirect('reg_page')
@@ -397,39 +398,74 @@ def reg_save(request):
     mob = request.POST.get('reg_mob', '').strip()
     mail = request.POST.get('reg_mail', '').strip()
     pwd = request.POST.get('reg_pass', '')
+    invitation_code = request.POST.get('invitation_code', '').strip()
 
-    errors = []
+    # Preserve submitted fields except the password
+    form_data = {
+        'reg_name': f_name,
+        'reg_uname': u_name,
+        'reg_mob': mob,
+        'reg_mail': mail,
+        'account_role': account_role,
+        'invitation_code': invitation_code,
+    }
+
+    def show_registration_errors(errors, invalid_fields=None):
+        for error in errors:
+            messages.error(request, error)
+
+        data = form_data.copy()
+
+        for field in (invalid_fields or []):
+            data[field] = ''
+
+        return render(
+            request,
+            'User_Registrationpage.html',
+            {'form_data': data}
+        )
 
     if account_role not in ['USER', 'ADMIN']:
-        messages.error(request, "Invalid account type selected.")
-        return redirect('reg_page')
+        return show_registration_errors(
+            ["Invalid account type selected."],
+            ['account_role']
+        )
 
     # ADMIN REGISTRATION
     if account_role == 'ADMIN':
 
-        invitation_code = request.POST.get('invitation_code', '').strip()
+        errors = []
+        invalid_fields = []
 
         if not mail:
             errors.append("Please enter your Gmail address.")
+            invalid_fields.append('reg_mail')
 
         elif not valid_gmail(mail):
-            errors.append("Please enter a valid Gmail address ending in @gmail.com.")
+            errors.append(
+                "Please enter a valid Gmail address ending in @gmail.com."
+            )
+            invalid_fields.append('reg_mail')
 
         if not pwd:
             errors.append("Please enter a password.")
+
         else:
-            errors.extend(password_errors(pwd, email=mail))
+            password_validation = password_errors(pwd, email=mail)
+
+            if password_validation:
+                errors.extend(password_validation)
 
         if not invitation_code:
             errors.append("Please enter your admin invitation code.")
+            invalid_fields.append('invitation_code')
 
-        if Admin_RegDB.objects.filter(email__iexact=mail).exists() and mail:
+        if mail and Admin_RegDB.objects.filter(email__iexact=mail).exists():
             errors.append("An administrator with this email already exists.")
+            invalid_fields.append('reg_mail')
 
         if errors:
-            for error in errors:
-                messages.error(request, error)
-            return redirect('reg_page')
+            return show_registration_errors(errors, invalid_fields)
 
         code_hash = hashlib.sha256(
             invitation_code.encode()
@@ -446,11 +482,10 @@ def reg_save(request):
                 ).first()
 
                 if not invitation:
-                    messages.error(
-                        request,
-                        "Invalid, expired, revoked or already-used invitation code."
+                    return show_registration_errors(
+                        ["Invalid, expired, revoked or already-used invitation code."],
+                        ['invitation_code']
                     )
-                    return redirect('reg_page')
 
                 admin_count = Admin_RegDB.objects.filter(
                     role='ADMIN',
@@ -458,11 +493,9 @@ def reg_save(request):
                 ).count()
 
                 if admin_count >= 3:
-                    messages.error(
-                        request,
+                    return show_registration_errors([
                         "The maximum of 3 active Standard Admin accounts has been reached."
-                    )
-                    return redirect('reg_page')
+                    ])
 
                 new_admin = Admin_RegDB.objects.create(
                     email=mail,
@@ -482,77 +515,97 @@ def reg_save(request):
             return redirect('admin_login_page')
 
         except Exception:
-            messages.error(
-                request,
+            return show_registration_errors([
                 "Admin registration could not be completed. Please try again."
-            )
-            return redirect('reg_page')
+            ])
 
     # NORMAL USER REGISTRATION
 
-    # Required fields
+    errors = []
+    invalid_fields = []
+
     if not f_name:
         errors.append("Please enter your full name.")
+        invalid_fields.append('reg_name')
 
     if not u_name:
         errors.append("Please enter a username.")
+        invalid_fields.append('reg_uname')
 
     if not mob:
         errors.append("Please enter your mobile number.")
+        invalid_fields.append('reg_mob')
 
     if not mail:
         errors.append("Please enter your Gmail address.")
+        invalid_fields.append('reg_mail')
 
     if not pwd:
         errors.append("Please enter a password.")
 
-    # Full name: letters, spaces, apostrophes and hyphens only
-    if f_name and not re.fullmatch(r"[A-Za-z]+(?:[ '-][A-Za-z]+)*", f_name):
+    # Full name validation
+    if f_name and not re.fullmatch(
+        r"[A-Za-z]+(?:[ '-][A-Za-z]+)*", f_name
+    ):
         errors.append(
             "Full name must contain letters only. Numbers and other symbols are not allowed."
         )
+        invalid_fields.append('reg_name')
 
-    # Username: letters are required; numbers are allowed
-    if u_name and not re.fullmatch(r'(?=.*[A-Za-z])[A-Za-z0-9_.-]+', u_name):
+    # Username validation
+    if u_name and not re.fullmatch(
+        r'(?=.*[A-Za-z])[A-Za-z0-9_.-]+', u_name
+    ):
         errors.append(
             "Username must contain at least one letter. Numbers, dots, underscores and hyphens are allowed."
         )
+        invalid_fields.append('reg_uname')
 
-    # Check username uniqueness without case sensitivity
-    if u_name and RegisterDB.objects.filter(username__iexact=u_name).exists():
-        errors.append("This username is already taken. Please choose another one.")
+    # Duplicate username
+    if u_name and RegisterDB.objects.filter(
+        username__iexact=u_name
+    ).exists():
+        errors.append(
+            "This username is already taken. Please choose another one."
+        )
+        invalid_fields.append('reg_uname')
 
     # Gmail validation
     if mail and not valid_gmail(mail):
-        errors.append("Please enter a valid Gmail address ending in @gmail.com.")
+        errors.append(
+            "Please enter a valid Gmail address ending in @gmail.com."
+        )
+        invalid_fields.append('reg_mail')
 
-    # Check duplicate email
-    if mail and RegisterDB.objects.filter(email__iexact=mail).exists():
+    # Duplicate email
+    if mail and RegisterDB.objects.filter(
+        email__iexact=mail
+    ).exists():
         errors.append("This Gmail address is already registered.")
+        invalid_fields.append('reg_mail')
 
     # Phone validation
     if mob and not re.fullmatch(r'[0-9]{10}', mob):
         errors.append("Phone number must contain exactly 10 digits.")
+        invalid_fields.append('reg_mob')
 
     # Password validation
     if pwd:
-        errors.extend(
-            password_errors(
-                pwd,
-                username=u_name,
-                email=mail,
-                phone=mob
-            )
+        password_validation = password_errors(
+            pwd,
+            username=u_name,
+            email=mail,
+            phone=mob
         )
 
-    # Display every error together
+        if password_validation:
+            errors.extend(password_validation)
+
+    # Return the form with valid fields preserved
     if errors:
-        for error in errors:
-            messages.error(request, error)
+        return show_registration_errors(errors, invalid_fields)
 
-        return redirect('reg_page')
-
-    # Create account only when every validation passes
+    # Create account only when all validations pass
     RegisterDB.objects.create(
         full_name=f_name,
         username=u_name,
@@ -563,6 +616,7 @@ def reg_save(request):
 
     messages.success(request, "Registration successful. Please sign in.")
     return redirect('user_login_page')
+
 
 def profile_page(request):
     if 'Username' not in request.session:

@@ -273,6 +273,7 @@
                        class="form-control"
                        placeholder="Name"
                        name="reg_name"
+                       value="{{ form_data.reg_name|default:'' }}"
                        autocomplete="name"
                        required>
             </div>
@@ -283,6 +284,7 @@
                        id="reg_uname"
                        placeholder="Username"
                        name="reg_uname"
+                       value="{{ form_data.reg_uname|default:'' }}"
                        autocomplete="nickname"
                        autocapitalize="none"
                        spellcheck="false"
@@ -295,6 +297,7 @@
                        id="reg_mail"
                        placeholder="Gmail Address"
                        name="reg_mail"
+                       value="{{ form_data.reg_mail|default:'' }}"
                        pattern="[A-Za-z0-9._%+-]+@gmail\.com"
                        title="Please enter a valid Gmail address ending in @gmail.com"
                        autocomplete="email"
@@ -307,6 +310,7 @@
                        id="reg_mob"
                        placeholder="10-digit Mobile Number"
                        name="reg_mob"
+                       value="{{ form_data.reg_mob|default:'' }}"
                        inputmode="numeric"
                        pattern="[0-9]{10}"
                        minlength="10"
@@ -322,8 +326,17 @@
                         name="account_role"
                         id="account_role"
                         required>
-                    <option value="USER" selected>Register as User</option>
-                    <option value="ADMIN">Register as Admin</option>
+
+                    <option value="USER"
+                        {% if form_data.account_role == 'USER' or not form_data.account_role %}selected{% endif %}>
+                        Register as User
+                    </option>
+
+                    <option value="ADMIN"
+                        {% if form_data.account_role == 'ADMIN' %}selected{% endif %}>
+                        Register as Admin
+                    </option>
+
                 </select>
             </div>
 
@@ -333,6 +346,7 @@
                        class="form-control"
                        name="invitation_code"
                        id="invitation_code"
+                       value="{{ form_data.invitation_code|default:'' }}"
                        placeholder="Enter Admin Invitation Code"
                        autocomplete="off">
             </div>
@@ -417,8 +431,8 @@
     const invitationField = document.getElementById('invitation-field');
     const invitationInput = document.getElementById('invitation_code');
 
-    roleSelect.addEventListener('change', function () {
-        if (this.value === 'ADMIN') {
+    function updateInvitationField() {
+        if (roleSelect.value === 'ADMIN') {
             invitationField.style.display = 'block';
             invitationInput.required = true;
         } else {
@@ -426,7 +440,12 @@
             invitationInput.required = false;
             invitationInput.value = '';
         }
-    });
+    }
+
+    roleSelect.addEventListener('change', updateInvitationField);
+
+    // Restore invitation field visibility after a validation error
+    updateInvitationField();
 </script>
 
 </body>
