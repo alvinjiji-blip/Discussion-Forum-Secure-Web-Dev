@@ -9,8 +9,6 @@
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
-    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Rajdhani:wght@500;600;700&family=Lato:wght@400;500;600;700&display=swap" rel="stylesheet">
-
     <style>
         * {
             margin: 0;
@@ -20,28 +18,23 @@
 
         body {
             min-height: 100vh;
-            background: #edf2ef;
-            color: #173c38;
-            font-family: 'Lato', sans-serif;
             display: flex;
             flex-direction: column;
+            font-family: Arial, sans-serif;
+            background: #ffffff;
+            color: #333333;
         }
 
         .navbar {
-            background: #102f2d;
+            background: #f5f5f5;
             padding: 18px 7%;
+            border-bottom: 1px solid #e5e5e5;
         }
 
         .brand {
-            color: #ffffff;
-            font-family: 'Rajdhani', sans-serif;
-            font-size: 23px;
-            font-weight: 700;
-            letter-spacing: 0.5px;
-        }
-
-        .brand span {
-            color: #c4e76b;
+            font-size: 22px;
+            font-weight: 600;
+            color: #222222;
         }
 
         .welcome-container {
@@ -49,57 +42,51 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 40px 20px;
             text-align: center;
+            padding: 40px 20px;
         }
 
         .welcome-content {
-            max-width: 650px;
+            max-width: 600px;
         }
 
         .welcome-content h1 {
-            font-family: 'Archivo Black', sans-serif;
-            font-size: clamp(35px, 5vw, 52px);
-            line-height: 1.25;
-            color: #173c38;
-            margin-bottom: 22px;
-        }
-
-        .welcome-content h1 span {
-            color: #739c4d;
+            font-size: 38px;
+            font-weight: 600;
+            margin-bottom: 18px;
+            color: #222222;
         }
 
         .welcome-content p {
-            color: #71847e;
             font-size: 16px;
-            line-height: 1.8;
-            margin-bottom: 30px;
+            line-height: 1.7;
+            color: #666666;
+            margin-bottom: 28px;
         }
 
         .login-btn {
             display: inline-block;
-            background: #173c38;
+            background: #333333;
             color: #ffffff;
-            padding: 13px 35px;
-            border-radius: 7px;
+            padding: 12px 32px;
+            border-radius: 5px;
             text-decoration: none;
-            font-family: 'Rajdhani', sans-serif;
-            font-size: 18px;
-            font-weight: 700;
-            transition: 0.2s;
+            font-size: 15px;
+            font-weight: 500;
         }
 
         .login-btn:hover {
-            background: #28564d;
+            background: #555555;
             color: #ffffff;
         }
 
         footer {
-            background: #102f2d;
-            color: #a9beb4;
+            background: #f5f5f5;
+            color: #777777;
             text-align: center;
             padding: 15px;
             font-size: 12px;
+            border-top: 1px solid #e5e5e5;
         }
 
         @media (max-width: 600px) {
@@ -107,12 +94,8 @@
                 padding: 15px 5%;
             }
 
-            .brand {
-                font-size: 20px;
-            }
-
             .welcome-content h1 {
-                font-size: 35px;
+                font-size: 30px;
             }
 
             .welcome-content p {
@@ -126,22 +109,18 @@
 
     <nav class="navbar">
         <div class="brand">
-            Discussion <span>Forum</span>
+            Discussion Forum
         </div>
     </nav>
 
     <main class="welcome-container">
-
         <div class="welcome-content">
 
-            <h1>
-                Welcome to the
-                <span>Discussion Forum!</span>
-            </h1>
+            <h1>Welcome to the Discussion Forum</h1>
 
             <p>
-                A place where you can share your thoughts, explore different
-                topics and connect with others through meaningful discussions.
+                Share your thoughts, explore different topics and
+                connect with others through meaningful discussions.
                 Join the conversation and let your ideas be heard.
             </p>
 
@@ -150,7 +129,6 @@
             </a>
 
         </div>
-
     </main>
 
     <footer>
