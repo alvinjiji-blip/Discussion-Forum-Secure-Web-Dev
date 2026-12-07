@@ -6,8 +6,6 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
-
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
 
     <style>
@@ -22,9 +20,9 @@
         }
 
         body {
-            background: linear-gradient(135deg, #eef0ff 0%, #f7f5ff 50%, #e9edff 100%);
-            color: #202344;
-            font-family: 'Inter', sans-serif;
+            background-color: #000;
+            color: #333;
+            font-family: Arial, sans-serif;
             overflow-x: hidden;
         }
 
@@ -38,67 +36,31 @@
             padding: 35px 16px;
         }
 
-        /* Brand */
-        .brand {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 12px;
-            margin-bottom: 22px;
-        }
-
-        .brand-icon {
-            width: 44px;
-            height: 44px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 14px;
-            background: linear-gradient(135deg, #7565f5, #5238bd);
-            color: white;
-            font-size: 21px;
-            box-shadow: 0 6px 15px rgba(92, 70, 207, 0.22);
-        }
-
-        .brand-name {
-            font-family: 'Sora', sans-serif;
-            font-size: 27px;
-            font-weight: 800;
-            letter-spacing: -1px;
-            color: #202344;
-        }
-
-        /* Main registration card */
         .register-card {
             width: 100%;
             max-width: 510px;
             padding: 36px 40px;
             background: #ffffff;
-            border: 1px solid rgba(220, 222, 245, 0.9);
-            border-radius: 24px;
-            box-shadow: 0 18px 55px rgba(48, 47, 105, 0.12);
+            border: 1px solid #ddd;
+            border-radius: 5px;
         }
 
         .register-card h1 {
             margin: 0;
             text-align: center;
-            color: #202344;
-            font-family: 'Sora', sans-serif;
-            font-size: 31px;
-            font-weight: 800;
-            letter-spacing: -1.2px;
+            color: #333;
+            font-size: 28px;
+            font-weight: bold;
         }
 
         .subtitle {
             margin: 10px 0 27px;
             text-align: center;
-            color: #777d98;
-            font-family: 'Inter', sans-serif;
+            color: #666;
             font-size: 14px;
             line-height: 1.6;
         }
 
-        /* Form fields */
         .form-group {
             width: 100%;
             margin-bottom: 15px;
@@ -108,63 +70,54 @@
         .form-control {
             display: block;
             width: 100%;
-            height: 51px;
-            padding: 0 16px;
-            border: 1px solid #e0e3f0;
-            border-radius: 12px;
+            height: 45px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
             outline: none;
-            background: #f7f8fc;
-            color: #242743;
-            font-family: 'Inter', sans-serif;
+            background: #fff;
+            color: #333;
+            font-family: Arial, sans-serif;
             font-size: 14px;
-            font-weight: 500;
-            transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
         }
 
         .form-control::placeholder {
-            color: #858ba2;
+            color: #777;
             opacity: 1;
-            font-weight: 400;
         }
 
         .form-control:focus {
-            background: #ffffff;
-            border-color: #7967e8;
-            box-shadow: 0 0 0 3px rgba(121, 103, 232, 0.12);
-            color: #242743;
+            border-color: #555;
         }
 
         select.form-control {
             cursor: pointer;
-            color: #343653;
         }
 
         select.form-control option {
-            color: #242743;
-            background: #ffffff;
+            color: #333;
+            background: #fff;
         }
 
-        /* Profile photo */
         .photo-label {
             display: block;
             margin: 5px 0 9px;
-            color: #454967;
-            font-family: 'Inter', sans-serif;
+            color: #333;
             font-size: 14px;
-            font-weight: 600;
+            font-weight: bold;
         }
 
         .photo-label i {
             margin-right: 7px;
-            color: #705bd8;
+            color: #333;
             font-size: 16px;
         }
 
         .photo-input {
             height: auto;
-            min-height: 51px;
+            min-height: 45px;
             padding: 9px;
-            color: #555b76;
+            color: #555;
             font-size: 13px;
             cursor: pointer;
         }
@@ -172,87 +125,74 @@
         .photo-input::file-selector-button {
             margin-right: 12px;
             padding: 8px 13px;
-            border: none;
-            border-radius: 8px;
-            background: #eeeaff;
-            color: #5846bd;
-            font-family: 'Inter', sans-serif;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            background: #f1f1f1;
+            color: #333;
+            font-family: Arial, sans-serif;
             font-size: 13px;
-            font-weight: 700;
             cursor: pointer;
         }
 
-        /* Password field */
         .password-group .form-control {
-            padding-right: 48px;
+            padding-right: 45px;
         }
 
         .toggle-password {
             position: absolute;
-            right: 17px;
-            top: 17px;
+            right: 14px;
+            top: 15px;
             z-index: 2;
-            color: #777d98;
+            color: #666;
             font-size: 16px;
             cursor: pointer;
         }
 
         .toggle-password:hover {
-            color: #604bc8;
+            color: #333;
         }
 
-        /* Invitation field */
         #invitation-field {
             display: none;
         }
 
-        /* Messages */
         .message-box {
             margin-bottom: 16px;
-            padding: 12px 14px;
-            border-radius: 10px;
-            background: #f1efff;
-            color: #5545ad;
-            font-family: 'Inter', sans-serif;
-            font-size: 13px;
-            font-weight: 600;
+            padding: 10px;
+            border-radius: 4px;
+            background: #f8d7da;
+            border: 1px solid #f1bfc3;
+            color: #842029;
+            font-size: 14px;
+            text-align: center;
         }
 
         .message-box.success {
-            background: #e9f8ef;
-            color: #207348;
+            background: #d1e7dd;
+            border-color: #badbcc;
+            color: #0f5132;
         }
 
-        /* Create account button */
         .submit {
-            height: 52px;
+            height: 45px;
             border: none;
-            border-radius: 12px;
-            background: linear-gradient(110deg, #7564ed, #553bbd);
+            border-radius: 4px;
+            background: #333;
             color: #ffffff;
-            font-family: 'Sora', sans-serif;
             font-size: 14px;
-            font-weight: 700;
-            letter-spacing: 0.4px;
+            font-weight: bold;
             cursor: pointer;
-            box-shadow: 0 7px 17px rgba(91, 67, 196, 0.20);
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
         }
 
         .submit:hover {
-            color: #ffffff;
-            transform: translateY(-2px);
-            box-shadow: 0 10px 22px rgba(91, 67, 196, 0.28);
+            background: #555;
         }
 
-        /* Sign in section */
         .divider-text {
             margin: 22px 0 12px;
             text-align: center;
-            color: #858ba2;
-            font-family: 'Inter', sans-serif;
+            color: #777;
             font-size: 13px;
-            font-weight: 500;
         }
 
         .secondary-btn {
@@ -260,21 +200,19 @@
             align-items: center;
             justify-content: center;
             width: 100%;
-            min-height: 46px;
-            border: 1px solid #e3e0fa;
-            border-radius: 11px;
-            background: #f7f6ff;
-            color: #604bc8;
-            font-family: 'Inter', sans-serif;
+            min-height: 43px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            background: #fff;
+            color: #333;
             font-size: 14px;
-            font-weight: 700;
+            font-weight: bold;
             text-decoration: none;
-            transition: 0.2s ease;
         }
 
         .secondary-btn:hover {
-            background: #eeeaff;
-            color: #4936a8;
+            background: #f1f1f1;
+            color: #222;
             text-decoration: none;
         }
 
@@ -282,24 +220,14 @@
             margin-right: 9px;
         }
 
-        /* Mobile */
         @media (max-width: 520px) {
             .page-shell {
                 justify-content: flex-start;
                 padding: 24px 12px;
             }
 
-            .brand {
-                margin-bottom: 17px;
-            }
-
-            .brand-name {
-                font-size: 24px;
-            }
-
             .register-card {
                 padding: 27px 20px;
-                border-radius: 19px;
             }
 
             .register-card h1 {
@@ -317,8 +245,6 @@
 <body>
 
 <div class="page-shell">
-
-    
 
     <div class="register-card">
 

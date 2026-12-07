@@ -6,349 +6,233 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Rajdhani:wght@500;600;700&family=Lato:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
     <link rel="stylesheet" href="{% static 'reg/css/style.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
 
     <style>
-  
-* {
-    box-sizing: border-box;
-}
+        * {
+            box-sizing: border-box;
+        }
 
-body {
-    margin: 0;
-    padding: 0;
-    min-height: 100vh;
-    font-family: 'Lato', sans-serif;
-    background: #080808;
-}
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+            background-color: #000;
+        }
 
-.ftco-section {
-    width: 100%;
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    padding: 35px 0;
-}
+        .ftco-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 25px 15px;
+        }
 
-.heading-section {
-    color: #ffffff;
-    font-family: 'Archivo Black', sans-serif;
-    font-size: 43px;
-    font-weight: 400;
-    letter-spacing: 2px;
-    margin-bottom: 25px;
-    animation: fadeDown 0.6s ease both;
-    text-shadow: 0 0 25px rgba(193, 53, 132, 0.3);
-}
+        .login-card {
+            width: 100%;
+            max-width: 400px;
+            padding: 30px;
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
 
-.login-card {
-    position: relative;
-    background: #ffffff;
-    border: 1px solid #333333;
-    border-radius: 15px;
-    padding: 42px 32px;
-    box-shadow: 0 12px 40px rgba(193, 53, 132, 0.12);
-    animation: cardAppear 0.65s ease both;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
+        .heading-section {
+            text-align: center;
+            font-size: 28px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 25px;
+        }
 
-.login-card:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 17px 45px rgba(193, 53, 132, 0.2);
-}
+        .login-card h3 {
+            text-align: center;
+            color: #333;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
 
-.login-card h3 {
-    color: #833ab4;
-    font-family: 'Rajdhani', sans-serif;
-    font-size: 30px;
-    font-weight: 700;
-    margin-bottom: 12px;
-}
+        .subtitle {
+            text-align: center;
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
 
-.subtitle {
-    color: #777777;
-    text-align: center;
-    font-size: 14px;
-    margin-bottom: 25px;
-}
+        .login-message {
+            padding: 10px;
+            margin-bottom: 15px;
+            background: #f8d7da;
+            border: 1px solid #f1bfc3;
+            color: #842029;
+            border-radius: 4px;
+            font-size: 14px;
+            text-align: center;
+        }
 
-.login-message {
-    padding: 12px 14px;
-    margin-bottom: 20px;
-    border-radius: 8px;
-    font-size: 13px;
-    text-align: center;
-    background: #fff0f0;
-    border: 1px solid #f3c6d4;
-    color: #b83264;
-}
+        .success-message {
+            background: #d1e7dd;
+            border-color: #badbcc;
+            color: #0f5132;
+        }
 
-.success-message {
-    background: #f0eafa;
-    border-color: #d9c4ee;
-    color: #7136a0;
-}
+        .form-group {
+            position: relative;
+            margin-bottom: 18px;
+        }
 
-.form-group {
-    position: relative;
-    margin-bottom: 23px;
-}
+        .form-control {
+            width: 100%;
+            height: 43px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 14px;
+        }
 
-.login-card .form-control {
-    width: 100%;
-    height: 54px;
-    border: 1px solid #dddddd;
-    border-radius: 8px;
-    background: #fafafa;
-    color: #222222;
-    padding: 12px 17px;
-    font-family: 'Lato', sans-serif;
-    font-size: 14px;
-    outline: none;
-    transition: all 0.25s ease;
-}
+        .form-control:focus {
+            outline: none;
+            border-color: #555;
+        }
 
-.login-card .form-control::placeholder {
-    color: #999999;
-}
+        .password-input {
+            padding-right: 40px;
+        }
 
-.login-card .form-control:focus {
-    background: #ffffff;
-    border-color: #c13584;
-    box-shadow: 0 0 0 3px rgba(193, 53, 132, 0.12);
-    color: #222222;
-}
+        .field-icon {
+            position: absolute;
+            right: 12px;
+            top: 13px;
+            color: #666;
+            cursor: pointer;
+        }
 
-.login-card input.form-control,
-.login-card input.form-control:focus {
-    color: #222222 !important;
-    background-color: #fafafa !important;
-    -webkit-text-fill-color: #222222 !important;
-    opacity: 1 !important;
-    caret-color: #833ab4 !important;
-}
+        .submit {
+            background: #333;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+        }
 
-.login-card input[type="password"],
-.login-card input[type="text"] {
-    color: #222222 !important;
-    -webkit-text-fill-color: #222222 !important;
-}
+        .submit:hover {
+            background: #555;
+        }
 
-.login-card input:-webkit-autofill,
-.login-card input:-webkit-autofill:hover,
-.login-card input:-webkit-autofill:focus {
-    -webkit-text-fill-color: #222222 !important;
-    caret-color: #833ab4 !important;
-}
+        .divider-text {
+            text-align: center;
+            color: #777;
+            font-size: 13px;
+            margin: 22px 0;
+        }
 
-.password-input {
-    padding-right: 48px !important;
-}
+        .secondary-btn {
+            display: block;
+            width: 100%;
+            padding: 11px;
+            text-align: center;
+            text-decoration: none;
+            color: #333;
+            background: white;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 14px;
+        }
 
-.field-icon {
-    position: absolute;
-    right: 17px;
-    top: 18px;
-    color: #999999;
-    cursor: pointer;
-    z-index: 5;
-    font-size: 17px;
-    transition: color 0.2s ease;
-}
+        .secondary-btn:hover {
+            background: #f1f1f1;
+            color: #222;
+        }
 
-.field-icon:hover {
-    color: #c13584;
-}
+        @media (max-width: 480px) {
+            .login-card {
+                padding: 22px;
+            }
 
-.login-card .submit {
-    height: 55px;
-    border: none;
-    border-radius: 8px;
-    background: linear-gradient(110deg, #833ab4, #c13584, #e1306c);
-    color: #ffffff;
-    font-family: 'Rajdhani', sans-serif;
-    font-weight: 700;
-    font-size: 18px;
-    letter-spacing: 1px;
-    cursor: pointer;
-    transition: all 0.25s ease;
-}
-
-.login-card .submit:hover {
-    background: linear-gradient(110deg, #6f2e9c, #ad2875, #cf285f);
-    transform: translateY(-2px);
-    box-shadow: 0 7px 18px rgba(193, 53, 132, 0.23);
-}
-
-.login-card .submit:active {
-    transform: scale(0.98);
-}
-
-.divider-text {
-    color: #999999;
-    text-align: center;
-    font-size: 13px;
-    margin: 25px 0 20px;
-}
-
-.secondary-btn {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-    height: 48px;
-    border: 1px solid #dddddd;
-    border-radius: 8px;
-    background: #ffffff;
-    color: #833ab4;
-    font-family: 'Rajdhani', sans-serif;
-    font-size: 17px;
-    font-weight: 700;
-    text-decoration: none;
-    transition: all 0.25s ease;
-}
-
-.secondary-btn:hover {
-    background: #faf3fa;
-    border-color: #c13584;
-    color: #c13584;
-    transform: translateY(-2px);
-    text-decoration: none;
-}
-
-@keyframes cardAppear {
-    from {
-        opacity: 0;
-        transform: translateY(25px) scale(0.97);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-    }
-}
-
-@keyframes fadeDown {
-    from {
-        opacity: 0;
-        transform: translateY(-18px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-@media (max-width: 576px) {
-    .heading-section {
-        font-size: 36px;
-    }
-
-    .login-card {
-        padding: 32px 23px;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        transition-duration: 0.01ms !important;
-    }
-}
-
+            .heading-section {
+                font-size: 24px;
+            }
+        }
     </style>
 </head>
 
 <body>
 
 <section class="ftco-section">
-    <div class="container">
 
-        <div class="row justify-content-center">
-            <div class="col-md-6 text-center mb-4">
-                <h2 class="heading-section">DISCUSSION FORUM</h2>
+    <div class="login-card">
+
+        <h2 class="heading-section">DISCUSSION FORUM</h2>
+
+        <h3>Welcome</h3>
+        <p class="subtitle">Sign in to continue to your account.</p>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="login-message {% if message.tags == 'success' %}success-message{% endif %}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <form action="{% url 'login' %}"
+              class="signin-form"
+              method="post"
+              autocomplete="off">
+
+            {% csrf_token %}
+
+            <div class="form-group">
+                <input
+                    type="text"
+                    class="form-control"
+                    placeholder="Username"
+                    name="lo_name"
+                    required
+                >
             </div>
+
+            <div class="form-group">
+                <input
+                    id="password-field"
+                    type="password"
+                    class="form-control password-input"
+                    placeholder="Password"
+                    name="lo_pass"
+                    required
+                >
+
+                <span class="fa fa-fw fa-eye field-icon toggle-password"></span>
+            </div>
+
+            <div class="form-group">
+                <button type="submit" class="form-control submit">
+                    SIGN IN
+                </button>
+            </div>
+
+        </form>
+
+        <p class="divider-text">New to the platform?</p>
+
+        <div class="form-group">
+            <a href="{% url 'reg_page' %}" class="secondary-btn">
+                <i class="fa fa-user-plus"></i>
+                Sign Up
+            </a>
         </div>
 
-        <div class="row justify-content-center">
-            <div class="col-md-6 col-lg-4">
-
-                <div class="login-card">
-
-                    <h3 class="text-center">Welcome</h3>
-                    <p class="subtitle">Sign in to continue to your account.</p>
-
-                    {% if messages %}
-                        {% for message in messages %}
-                            <div class="login-message {% if message.tags == 'success' %}success-message{% endif %}">
-                                {{ message }}
-                            </div>
-                        {% endfor %}
-                    {% endif %}
-
-                    <form action="{% url 'login' %}"
-                          class="signin-form"
-                          method="post"
-                          autocomplete="off">
-
-                        {% csrf_token %}
-
-                        <div class="form-group">
-                            <input
-                                type="text"
-                                class="form-control"
-                                placeholder="Username"
-                                name="lo_name"
-                                required
-                            >
-                        </div>
-
-                        <div class="form-group">
-                            <input
-                                id="password-field"
-                                type="password"
-                                class="form-control password-input"
-                                placeholder="Password"
-                                name="lo_pass"
-                                required
-                            >
-
-                            <span class="fa fa-fw fa-eye field-icon toggle-password"></span>
-                        </div>
-
-                        <div class="form-group">
-                            <button type="submit" class="form-control submit">
-                                SIGN IN
-                            </button>
-                        </div>
-                    </form>
-
-                    <p class="divider-text">— New to the platform? —</p>
-
-                    <div class="form-group">
-                        <a href="{% url 'reg_page' %}" class="secondary-btn">
-                            <i class="fa fa-user-plus" style="margin-right: 9px;"></i>
-                            Sign Up
-                        </a>
-                    </div>
-
-                    <div class="form-group" style="margin-bottom: 0;">
-                        <a href="{% url 'admin_login_page' %}" class="secondary-btn">
-                            <i class="fa fa-lock" style="margin-right: 9px;"></i>
-                            Admin Login
-                        </a>
-                    </div>
-
-                </div>
-
-            </div>
+        <div class="form-group" style="margin-bottom: 0;">
+            <a href="{% url 'admin_login_page' %}" class="secondary-btn">
+                <i class="fa fa-lock"></i>
+                Admin Login
+            </a>
         </div>
 
     </div>
+
 </section>
 
 <script>
