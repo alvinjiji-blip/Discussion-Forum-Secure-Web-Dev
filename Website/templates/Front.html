@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 {% load static %}
 <html lang="en">
@@ -8,20 +7,21 @@
     <title>Forum | Dashboard</title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
     <style>
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: 'Segoe UI', Arial, sans-serif;
+            font-family: Arial, sans-serif;
         }
 
         body {
             min-height: 100vh;
-            background: #edf2f8;
-            color: #263449;
-            padding-top: 75px;
+            background: #f5f5f5;
+            color: #222;
+            padding-top: 70px;
         }
 
         .navbar {
@@ -29,21 +29,20 @@
             top: 0;
             left: 0;
             width: 100%;
-            height: 75px;
+            height: 70px;
             padding: 0 5%;
-            background: #14243b;
+            background: #000;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            box-shadow: 0 4px 18px rgba(15,35,60,0.15);
             z-index: 1000;
+            border-bottom: 1px solid #333;
         }
 
         .app-name {
-            color: white;
-            font-size: 27px;
-            font-weight: 750;
-            letter-spacing: 1px;
+            color: #fff;
+            font-size: 25px;
+            font-weight: 700;
         }
 
         .navbar-right {
@@ -57,23 +56,22 @@
             height: 40px;
             border-radius: 50%;
             object-fit: cover;
-            border: 2px solid #d9e6f5;
+            border: 1px solid #fff;
         }
 
         .profile-button {
             text-decoration: none;
-            color: white;
-            background: rgba(255,255,255,0.12);
-            border: 1px solid rgba(255,255,255,0.18);
-            border-radius: 25px;
-            padding: 9px 18px;
+            color: #fff;
+            background: transparent;
+            border: 1px solid #777;
+            border-radius: 4px;
+            padding: 9px 15px;
             font-weight: 600;
-            transition: 0.2s;
         }
 
         .profile-button:hover {
-            background: rgba(255,255,255,0.22);
-            color: white;
+            background: #fff;
+            color: #000;
         }
 
         .logout-form {
@@ -81,19 +79,18 @@
         }
 
         .logout-button {
-            background: #dc3545;
-            color: white;
-            border: none;
-            border-radius: 25px;
-            padding: 9px 18px;
+            background: #fff;
+            color: #000;
+            border: 1px solid #fff;
+            border-radius: 4px;
+            padding: 9px 16px;
             font-size: 14px;
             font-weight: 600;
             cursor: pointer;
-            transition: 0.2s;
         }
 
         .logout-button:hover {
-            background: #bb2d3b;
+            background: #ccc;
         }
 
         .dashboard {
@@ -105,16 +102,17 @@
         .sidebar {
             width: 235px;
             position: fixed;
-            top: 75px;
+            top: 70px;
             left: 0;
             bottom: 0;
             padding: 25px 18px;
-            background: white;
-            border-right: 1px solid #e3eaf2;
+            background: #000;
+            border-right: 1px solid #333;
+            overflow-y: auto;
         }
 
         .sidebar-heading {
-            color: #96a2b2;
+            color: #aaa;
             font-size: 12px;
             font-weight: 700;
             letter-spacing: 1px;
@@ -127,28 +125,33 @@
             gap: 13px;
             padding: 13px 15px;
             margin-bottom: 8px;
-            color: #526176;
+            color: #fff;
             text-decoration: none;
-            border-radius: 10px;
-            font-size: 15px;
+            border: 1px solid transparent;
+            border-radius: 4px;
+            font-size: 14px;
             font-weight: 600;
-            transition: 0.2s;
         }
 
         .nav-item:hover,
         .nav-item.active {
-            background: #eaf1fa;
-            color: #174c85;
+            background: #fff;
+            color: #000;
         }
 
         .sidebar-note {
             margin-top: 35px;
             padding: 17px;
-            background: #f0f5fb;
-            border-radius: 12px;
-            color: #64748b;
+            background: #1b1b1b;
+            border: 1px solid #333;
+            border-radius: 4px;
+            color: #ccc;
             font-size: 13px;
             line-height: 1.6;
+        }
+
+        .sidebar-note strong {
+            color: #fff;
         }
 
         .main-content {
@@ -160,13 +163,13 @@
 
         .welcome-heading {
             margin-bottom: 6px;
-            color: #14243b;
+            color: #000;
             font-size: 27px;
-            font-weight: 750;
+            font-weight: 700;
         }
 
         .welcome-text {
-            color: #8491a3;
+            color: #666;
             font-size: 14px;
             margin-bottom: 25px;
         }
@@ -184,26 +187,29 @@
             margin-bottom: 0;
         }
 
-        .create-post-button {
-            background: #245b91;
-            color: white;
-            border: none;
-            border-radius: 9px;
-            padding: 11px 18px;
-            font-weight: 650;
+        .create-post-button,
+        .add-category-button {
+            background: #000;
+            color: #fff;
+            border: 1px solid #000;
+            border-radius: 4px;
+            padding: 10px 17px;
+            font-weight: 600;
             cursor: pointer;
-            transition: 0.2s;
         }
 
-        .create-post-button:hover {
-            background: #17436e;
-            color: white;
+        .create-post-button:hover,
+        .add-category-button:hover {
+            background: #333;
+            color: #fff;
+            border-color: #333;
         }
 
-        .section-title {
-            color: #14243b;
+        .section-title,
+        .posts-heading {
+            color: #000;
             font-size: 21px;
-            font-weight: 750;
+            font-weight: 700;
             margin-bottom: 18px;
         }
 
@@ -232,9 +238,9 @@
             flex: 0 0 275px;
             position: relative;
             overflow: hidden;
-            border-radius: 15px;
-            background: #263b56;
-            box-shadow: 0 5px 18px rgba(25,48,78,0.12);
+            border-radius: 4px;
+            background: #222;
+            border: 1px solid #333;
         }
 
         .carousel-card img,
@@ -242,11 +248,6 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
-            transition: transform 0.4s;
-        }
-
-        .carousel-card:hover img {
-            transform: scale(1.06);
         }
 
         .carousel-card video {
@@ -261,8 +262,8 @@
             flex-direction: column;
             justify-content: flex-end;
             padding: 20px;
-            color: white;
-            background: linear-gradient(transparent 15%, rgba(10,25,45,0.85));
+            color: #fff;
+            background: linear-gradient(transparent 15%, rgba(0,0,0,0.85));
             pointer-events: none;
         }
 
@@ -275,7 +276,7 @@
         .carousel-content p {
             font-size: 13px;
             margin: 0;
-            color: #e3eaf3;
+            color: #eee;
         }
 
         .carousel-nav {
@@ -287,9 +288,10 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            background: white;
+            background: #000;
+            color: #fff;
+            border: 1px solid #333;
             border-radius: 50%;
-            box-shadow: 0 3px 12px rgba(0,0,0,0.15);
             cursor: pointer;
             z-index: 5;
             font-size: 22px;
@@ -297,7 +299,7 @@
         }
 
         .carousel-nav:hover {
-            background: #eaf1fa;
+            background: #333;
         }
 
         .carousel-nav.prev {
@@ -309,12 +311,11 @@
         }
 
         .category-section {
-            background: white;
+            background: #fff;
             padding: 25px;
             margin-bottom: 35px;
-            border: 1px solid #e3eaf2;
-            border-radius: 16px;
-            box-shadow: 0 5px 20px rgba(30,55,85,0.05);
+            border: 1px solid #ddd;
+            border-radius: 4px;
         }
 
         .category-header {
@@ -326,9 +327,9 @@
         }
 
         .category-header h2 {
-            color: #14243b;
+            color: #000;
             font-size: 21px;
-            font-weight: 750;
+            font-weight: 700;
             margin: 0;
         }
 
@@ -341,43 +342,30 @@
         .category-link {
             display: inline-block;
             padding: 10px 19px;
-            color: #315b88;
-            background: #eef4fb;
-            border: 1px solid #dce7f4;
-            border-radius: 25px;
+            color: #000;
+            background: #f5f5f5;
+            border: 1px solid #ccc;
+            border-radius: 4px;
             text-decoration: none;
             font-size: 14px;
-            font-weight: 650;
-            transition: 0.2s;
-        }
-
-        .category-link:hover {
-            background: #14243b;
-            color: white;
-            border-color: #14243b;
-        }
-
-        .add-category-button {
-            background: #245b91;
-            border: none;
-            border-radius: 9px;
-            padding: 10px 17px;
             font-weight: 600;
         }
 
-        .add-category-button:hover {
-            background: #17436e;
+        .category-link:hover {
+            background: #000;
+            color: #fff;
+            border-color: #000;
         }
 
         .modal-content {
-            border: none;
-            border-radius: 15px;
+            border: 1px solid #333;
+            border-radius: 4px;
             overflow: hidden;
         }
 
         .modal-header {
-            background: #14243b;
-            color: white;
+            background: #000;
+            color: #fff;
             padding: 20px;
         }
 
@@ -391,20 +379,17 @@
 
         .post-input {
             width: 100%;
-            border: 1px solid #e4e7ef;
-            background: #fafbfe;
-            border-radius: 12px;
-            padding: 13px 15px;
+            border: 1px solid #ccc;
+            background: #fff;
+            border-radius: 4px;
+            padding: 12px 14px;
             margin-bottom: 14px;
             font-size: 15px;
             outline: none;
-            transition: .2s;
         }
 
         .post-input:focus {
-            border-color: #818cf8;
-            background: white;
-            box-shadow: 0 0 0 3px rgba(79,70,229,.08);
+            border-color: #000;
         }
 
         textarea.post-input {
@@ -427,56 +412,56 @@
         }
 
         .media-select-btn {
-            border: 1px solid #e6e8f0;
-            background: #f8f9fc;
-            color: #465166;
-            border-radius: 10px;
+            border: 1px solid #ccc;
+            background: #f5f5f5;
+            color: #000;
+            border-radius: 4px;
             padding: 10px 15px;
             cursor: pointer;
             font-weight: 600;
         }
 
         .media-select-btn:hover {
-            background: #f0f1ff;
-            color: #4f46e5;
-            border-color: #d7d9ff;
+            background: #000;
+            color: #fff;
+            border-color: #000;
         }
 
         .submit-post-btn {
-            background: #4f46e5;
-            color: white;
-            border: none;
-            border-radius: 10px;
+            background: #000;
+            color: #fff;
+            border: 1px solid #000;
+            border-radius: 4px;
             padding: 11px 25px;
             font-weight: 700;
             cursor: pointer;
         }
 
         .submit-post-btn:hover {
-            background: #4338ca;
+            background: #333;
         }
 
         .media-preview-container {
             margin-top: 20px;
             padding: 15px;
-            border: 1px dashed #cfd4e5;
-            border-radius: 14px;
-            background: #fafbff;
+            border: 1px dashed #aaa;
+            border-radius: 4px;
+            background: #fafafa;
             display: none;
         }
 
         .preview-heading {
-            color: #657087;
+            color: #444;
             font-size: 14px;
             font-weight: 600;
             margin-bottom: 12px;
         }
 
-        #image-preview,
-        #video-preview {
+        #front-image-preview,
+        #front-video-preview {
             width: 100%;
             max-height: 350px;
-            border-radius: 12px;
+            border-radius: 4px;
             display: none;
             object-fit: contain;
             background: #101114;
@@ -484,40 +469,26 @@
 
         .remove-media-btn {
             margin-top: 12px;
-            border: none;
-            background: #fff0f0;
-            color: #dc2626;
-            border-radius: 9px;
+            border: 1px solid #000;
+            background: #000;
+            color: #fff;
+            border-radius: 4px;
             padding: 8px 13px;
             font-weight: 600;
             cursor: pointer;
         }
 
         .remove-media-btn:hover {
-            background: #fee2e2;
-        }
-
-        .posts-heading {
-            color: #14243b;
-            font-size: 22px;
-            font-weight: 750;
-            margin-bottom: 20px;
+            background: #333;
         }
 
         .featured-content {
             max-width: 850px;
             margin: 0 auto 25px;
             padding: 22px;
-            background: white;
-            border: 1px solid #e1e8f1;
-            border-radius: 16px;
-            box-shadow: 0 5px 20px rgba(30,55,85,0.06);
-            transition: 0.2s;
-        }
-
-        .featured-content:hover {
-            box-shadow: 0 9px 25px rgba(30,55,85,0.10);
-            transform: translateY(-2px);
+            background: #fff;
+            border: 1px solid #ddd;
+            border-radius: 4px;
         }
 
         .post-header {
@@ -529,15 +500,16 @@
         }
 
         .post-user {
-            color: #14243b;
+            color: #000;
             font-size: 15px;
             font-weight: 700;
         }
 
         .post-category {
-            color: #245b91;
-            background: #eef4fb;
-            border-radius: 20px;
+            color: #000;
+            background: #eee;
+            border: 1px solid #ddd;
+            border-radius: 4px;
             padding: 6px 12px;
             font-size: 12px;
             font-weight: 650;
@@ -547,7 +519,7 @@
         .featured-media-container {
             margin: 15px 0;
             background: #000;
-            border-radius: 12px;
+            border-radius: 4px;
             overflow: hidden;
         }
 
@@ -556,7 +528,7 @@
             width: 100%;
             max-height: 480px;
             object-fit: contain;
-            background: #f3f6fa;
+            background: #f3f3f3;
         }
 
         .featured-video {
@@ -568,7 +540,7 @@
         }
 
         .post-caption {
-            color: #526176;
+            color: #444;
             font-size: 15px;
             line-height: 1.7;
             margin: 15px 0;
@@ -581,25 +553,24 @@
             gap: 12px;
             margin-top: 18px;
             padding-top: 15px;
-            border-top: 1px solid #edf0f5;
+            border-top: 1px solid #ddd;
         }
 
         .action-button {
             padding: 8px 15px;
-            color: #526176;
-            background: #f0f4f9;
-            border: none;
-            border-radius: 9px;
+            color: #000;
+            background: #eee;
+            border: 1px solid #ddd;
+            border-radius: 4px;
             text-decoration: none;
             font-size: 14px;
             font-weight: 600;
             cursor: pointer;
-            transition: 0.2s;
         }
 
         .action-button:hover {
-            background: #dce8f7;
-            color: #174c85;
+            background: #000;
+            color: #fff;
         }
 
         .action-button:disabled {
@@ -608,53 +579,55 @@
         }
 
         .action-button.liked {
-            background: #ffe4e8;
-            color: #c62848;
+            background: #000;
+            color: #fff;
+            border-color: #000;
         }
 
         .comment-section {
-            border-top: 1px solid #edf0f5;
+            border-top: 1px solid #ddd;
             padding-top: 12px;
         }
 
         .comment-item {
-            background: #f5f7fb;
-            border-radius: 8px;
+            background: #f5f5f5;
+            border: 1px solid #e5e5e5;
+            border-radius: 4px;
             padding: 10px 12px;
             margin-bottom: 8px;
             overflow-wrap: anywhere;
-            color: #526176;
+            color: #444;
             font-size: 14px;
         }
 
         .comment-item strong {
-            color: #14243b;
+            color: #000;
         }
 
         .reply-list {
             margin: 10px 0 8px 22px;
             padding-left: 12px;
-            border-left: 2px solid #dce7f4;
+            border-left: 2px solid #aaa;
         }
 
         .reply-item {
-            background: #edf2f8;
-            border-radius: 7px;
+            background: #eee;
+            border-radius: 4px;
             padding: 8px 10px;
             margin-bottom: 7px;
-            color: #526176;
+            color: #444;
             font-size: 13px;
             overflow-wrap: anywhere;
         }
 
         .reply-item strong {
-            color: #245b91;
+            color: #000;
         }
 
         .reply-toggle {
             border: none;
             background: transparent;
-            color: #245b91;
+            color: #000;
             font-size: 13px;
             font-weight: 650;
             cursor: pointer;
@@ -662,7 +635,6 @@
         }
 
         .reply-toggle:hover {
-            color: #14243b;
             text-decoration: underline;
         }
 
@@ -678,9 +650,23 @@
         .empty-message {
             padding: 35px;
             text-align: center;
-            background: white;
-            color: #8491a3;
-            border-radius: 14px;
+            background: #fff;
+            color: #666;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+
+        .btn-primary,
+        .btn-success {
+            background: #000 !important;
+            border-color: #000 !important;
+            color: #fff !important;
+        }
+
+        .btn-primary:hover,
+        .btn-success:hover {
+            background: #333 !important;
+            border-color: #333 !important;
         }
 
         @media (max-width: 1000px) {
@@ -706,7 +692,7 @@
             }
 
             .app-name {
-                font-size: 23px;
+                font-size: 22px;
             }
 
             .navbar-right {
@@ -783,8 +769,8 @@
             {% if user.profile_image %}
                 <img src="{{ user.profile_image.url }}" alt="Profile">
             {% else %}
-                <div style="width:40px;height:40px;border-radius:50%;background:#e3eaf2;display:flex;align-items:center;justify-content:center;">
-                    👤
+                <div style="width:40px;height:40px;border-radius:50%;background:#333;color:#fff;display:flex;align-items:center;justify-content:center;">
+                    <i class="fa-solid fa-user"></i>
                 </div>
             {% endif %}
 
@@ -807,19 +793,19 @@
             <div class="sidebar-heading">MENU</div>
 
             <a href="{% url 'front_page' %}" class="nav-item active">
-                🏠 Dashboard
+                <i class="fa-solid fa-house"></i> Dashboard
             </a>
 
             <a href="{% url 'profile_page' %}" class="nav-item">
-                👤 My Profile
+                <i class="fa-solid fa-user"></i> My Profile
             </a>
 
             <a href="#categories" class="nav-item">
-                📁 Categories
+                <i class="fa-solid fa-folder"></i> Categories
             </a>
 
             <a href="#posts" class="nav-item">
-                📝 Recent Posts
+                <i class="fa-solid fa-pen"></i> Recent Posts
             </a>
 
             <div class="sidebar-note">
@@ -1145,7 +1131,7 @@
                         <div class="post-header">
 
                             <div class="post-user">
-                                👤 {{ c.user }}
+                                <i class="fa-solid fa-user"></i> {{ c.user }}
                             </div>
 
                             <div class="post-category">
@@ -1697,4 +1683,3 @@
 
 </body>
 </html>
-did 

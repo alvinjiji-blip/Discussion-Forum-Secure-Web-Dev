@@ -127,4 +127,4 @@ MEDIA_URL ='/media/'
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
 DEFAULT_FROM_EMAIL = 'noreply@discussionforum.com'
-OTP_EXPIRY_MINUTES = 5 
+OTP_EXPIRY_MINUTES = 5  

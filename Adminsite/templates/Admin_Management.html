@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 {% load static %}
 <html lang="en">
@@ -10,61 +9,48 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
-    <!-- Different typography for Admin Management -->
-    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Onest:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Onest', sans-serif;
+            font-family: Arial, sans-serif;
         }
 
         body {
             min-height: 100vh;
-            background: #edf2ef;
-            color: #172f2d;
+            background: #f5f5f5;
+            color: #222;
         }
 
         /* Navbar */
         .navbar {
             position: relative;
-            background: #102f2d;
+            background: #000000;
             color: #ffffff;
-            padding: 21px 25px;
+            padding: 20px 25px;
             display: flex;
             justify-content: center;
             align-items: center;
-            box-shadow: 0 5px 20px rgba(16, 47, 45, 0.18);
+            border-bottom: 1px solid #222;
         }
 
         .navbar h3 {
             margin: 0;
-            font-family: 'Bricolage Grotesque', sans-serif;
-            font-size: 27px;
-            font-weight: 800;
-            letter-spacing: -0.8px;
+            font-size: 20px;
+            font-weight: 600;
         }
 
         .login-btn {
             position: absolute;
             right: 25px;
-            top: 50%;
-            transform: translateY(-50%);
-            background: #d7f36a;
-            color: #183b35;
-            padding: 10px 17px;
-            border-radius: 7px;
+            color: #ffffff;
             text-decoration: none;
             font-size: 13px;
-            font-weight: 800;
-            transition: 0.25s ease;
         }
 
         .login-btn:hover {
-            background: #ffffff;
-            color: #102f2d;
+            text-decoration: underline;
         }
 
         /* Main Layout */
@@ -75,230 +61,200 @@
 
         /* Sidebar */
         .left-sidebar {
-            width: 260px;
-            min-width: 260px;
-            background: #173c38;
-            padding: 35px 18px;
-            border-right: 1px solid #28534c;
-            box-shadow: 3px 0 16px rgba(16, 47, 45, 0.08);
+            width: 230px;
+            min-width: 230px;
+            background: #000000;
+            padding: 30px 15px;
+            border-right: 1px solid #222;
         }
 
         .sidebar-heading {
-            color: #a9c5b9;
-            font-family: 'Bricolage Grotesque', sans-serif;
+            color: #ffffff;
             font-size: 12px;
-            font-weight: 800;
-            letter-spacing: 1.8px;
+            font-weight: bold;
             text-transform: uppercase;
-            margin: 0 0 22px 10px;
+            margin: 0 0 20px 10px;
         }
 
         .sidebar-menu {
             display: flex;
             flex-direction: column;
-            gap: 9px;
+            gap: 5px;
         }
 
         .sidebar-menu a {
             display: flex;
             align-items: center;
-            gap: 13px;
+            gap: 12px;
             width: 100%;
-            padding: 14px;
+            padding: 12px;
             background: transparent;
-            color: #d2e0d9;
+            color: #ffffff;
             border: 1px solid transparent;
-            border-radius: 8px;
+            border-radius: 4px;
             text-decoration: none;
             font-size: 13px;
-            font-weight: 700;
-            transition: all 0.25s ease;
         }
 
         .sidebar-menu a i {
-            width: 20px;
+            width: 18px;
             text-align: center;
-            font-size: 16px;
-            color: #c4e76b;
+            color: #ffffff;
         }
 
         .sidebar-menu a:hover {
-            background: #28534c;
+            background: #333333;
             color: #ffffff;
-            border-color: #527568;
-            transform: translateX(4px);
-        }
-
-        .sidebar-menu a:hover i {
-            color: #e2ff83;
         }
 
         .sidebar-menu a.active {
-            background: #c4e76b;
-            color: #173c38;
-            border-color: #c4e76b;
+            background: #ffffff;
+            color: #000000;
         }
 
         .sidebar-menu a.active i {
-            color: #173c38;
+            color: #000000;
         }
 
         /* Content */
         .content-area {
             flex: 1;
             min-width: 0;
-            padding: 35px;
+            padding: 30px;
         }
 
         .content-box {
             background: #ffffff;
-            padding: 35px;
-            border-radius: 13px;
-            border: 1px solid #dce8df;
-            border-top: 5px solid #c4e76b;
-            box-shadow: 0 14px 40px rgba(23, 60, 56, 0.09);
+            padding: 30px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
             width: 100%;
-            animation: fadeIn 0.45s ease;
         }
 
         .content-box h2 {
-            color: #153c37;
-            font-family: 'Bricolage Grotesque', sans-serif;
-            font-size: 32px;
-            font-weight: 800;
-            letter-spacing: -1.3px;
-            margin-bottom: 28px;
+            color: #222222;
+            font-size: 25px;
+            font-weight: 600;
+            margin-bottom: 25px;
         }
 
         .content-box h2 i {
-            color: #789c58;
-            margin-right: 9px;
-            font-size: 27px;
+            margin-right: 8px;
         }
 
         /* Alerts */
         .alert {
-            border-radius: 9px;
+            border-radius: 4px;
             font-size: 13px;
-            font-weight: 600;
         }
 
         /* Table */
         .table-responsive {
-            border-radius: 8px;
-            overflow: hidden;
-            border: 1px solid #dce8df;
+            width: 100%;
+            overflow-x: auto;
+            border: 1px solid #ddd;
         }
 
         .table {
             vertical-align: middle;
             margin-bottom: 0;
-            border-color: #dce8df;
+            border-color: #ddd;
         }
 
         .table thead th {
-            background: #173c38;
+            background: #222222;
             color: #ffffff;
-            padding: 17px 15px;
+            padding: 14px 15px;
             white-space: nowrap;
-            font-family: 'Bricolage Grotesque', sans-serif;
-            font-size: 14px;
-            font-weight: 700;
-            letter-spacing: 0.5px;
-        }
-
-        .table tbody td {
-            padding: 16px 15px;
-            color: #31534b;
-            background: #ffffff;
             font-size: 13px;
             font-weight: 600;
         }
 
+        .table tbody td {
+            padding: 14px 15px;
+            color: #444444;
+            background: #ffffff;
+            font-size: 13px;
+        }
+
         .table tbody tr:hover td {
-            background: #f1f6ed;
+            background: #f5f5f5;
         }
 
         .status-active {
-            color: #27815b;
-            font-weight: 800;
+            color: #267343;
+            font-weight: 600;
             font-size: 12px;
         }
 
         .status-inactive {
-            color: #bd4d55;
-            font-weight: 800;
+            color: #b13d3d;
+            font-weight: 600;
             font-size: 12px;
         }
 
+        /* Action Buttons */
         .action-buttons {
             display: flex;
             gap: 8px;
             flex-wrap: wrap;
         }
 
-        .action-buttons .btn {
-            border-radius: 6px;
-            font-family: 'Onest', sans-serif;
-            font-size: 11px;
-            font-weight: 800;
-            padding: 8px 11px;
-        }
-
         .action-buttons form {
             margin: 0;
         }
 
+        .action-buttons .btn {
+            border-radius: 4px;
+            font-size: 11px;
+            padding: 7px 10px;
+        }
+
         .action-buttons .btn-warning {
-            background: #e6bd61;
-            border-color: #e6bd61;
-            color: #3d321a;
+            background: #eeeeee;
+            border-color: #cccccc;
+            color: #222222;
         }
 
         .action-buttons .btn-warning:hover {
-            background: #d8a93f;
-            border-color: #d8a93f;
+            background: #dddddd;
         }
 
         .action-buttons .btn-success {
-            background: #39866b;
-            border-color: #39866b;
+            background: #333333;
+            border-color: #333333;
+            color: #ffffff;
+        }
+
+        .action-buttons .btn-success:hover {
+            background: #555555;
         }
 
         .action-buttons .btn-danger {
-            background: #bd5555;
-            border-color: #bd5555;
+            background: #b13d3d;
+            border-color: #b13d3d;
+            color: #ffffff;
         }
 
+        .action-buttons .btn-danger:hover {
+            background: #922f2f;
+        }
+
+        /* Back Button */
         .back-btn {
-            background: #173c38;
-            color: #ffffff;
-            padding: 12px 19px;
-            border-radius: 7px;
-            text-decoration: none;
             display: inline-block;
             margin-top: 24px;
-            font-size: 12px;
-            font-weight: 800;
-            transition: 0.25s ease;
+            padding: 10px 16px;
+            background: #222222;
+            color: #ffffff;
+            border-radius: 4px;
+            text-decoration: none;
+            font-size: 13px;
         }
 
         .back-btn:hover {
-            background: #285c4e;
-            color: #e5ff9b;
-            transform: translateY(-2px);
-        }
-
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(12px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+            background: #444444;
+            color: #ffffff;
         }
 
         /* Responsive */
@@ -310,25 +266,21 @@
             .left-sidebar {
                 width: 100%;
                 min-width: 0;
-                padding: 22px;
+                padding: 20px;
             }
 
             .sidebar-menu {
                 display: grid;
                 grid-template-columns: repeat(2, 1fr);
-                gap: 8px;
+                gap: 5px;
             }
 
             .content-area {
-                padding: 18px;
+                padding: 15px;
             }
 
             .content-box {
                 padding: 20px;
-            }
-
-            .content-box h2 {
-                font-size: 27px;
             }
         }
 
@@ -338,13 +290,12 @@
             }
 
             .navbar h3 {
-                font-size: 19px;
+                font-size: 17px;
             }
 
             .login-btn {
                 right: 10px;
-                font-size: 10px;
-                padding: 7px 9px;
+                font-size: 11px;
             }
 
             .sidebar-menu {
@@ -352,7 +303,11 @@
             }
 
             .content-box h2 {
-                font-size: 24px;
+                font-size: 21px;
+            }
+
+            .action-buttons {
+                flex-direction: column;
             }
         }
     </style>
@@ -409,7 +364,7 @@
 
                     <a href="{% url 'invitations' %}">
                         <i class="fa-solid fa-envelope-open-text"></i>
-                        <span> Generate Admin Invitations</span>
+                        <span>Generate Admin Invitations</span>
                     </a>
 
                     <a href="{% url 'audit_logs' %}">
@@ -438,7 +393,8 @@
                     {% for message in messages %}
                         <div class="alert alert-info alert-dismissible fade show">
                             {{ message }}
-                            <button type="button" class="btn-close"
+                            <button type="button"
+                                    class="btn-close"
                                     data-bs-dismiss="alert"></button>
                         </div>
                     {% endfor %}
@@ -461,6 +417,7 @@
                         <tbody>
 
                             {% for admin in admins %}
+
                             <tr>
 
                                 <td>{{ admin.email }}</td>

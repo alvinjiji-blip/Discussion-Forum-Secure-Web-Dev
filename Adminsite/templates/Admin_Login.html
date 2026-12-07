@@ -2,253 +2,143 @@
 {% load static %}
 <html lang="en">
 <head>
-    <title>Forum | Admin Login</title>
+    <title>Discussion Forum | Admin Login</title>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Rajdhani:wght@500;600;700&family=Lato:wght@400;500;600;700&display=swap" rel="stylesheet">
-
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
-    <link rel="stylesheet" href="{% static 'reg/css/style.css' %}">
 
     <style>
         * {
             box-sizing: border-box;
+            margin: 0;
+            padding: 0;
         }
 
         body {
-            margin: 0;
             min-height: 100vh;
-            font-family: 'Lato', sans-serif;
-            background: linear-gradient(
-                -45deg,
-                #18212f,
-                #26364a,
-                #344c63,
-                #202d40
-            );
-            background-size: 300% 300%;
-            animation: gradientMove 7s ease infinite;
             display: flex;
             align-items: center;
             justify-content: center;
-            overflow-x: hidden;
-            padding: 30px 15px;
+            padding: 25px 15px;
+            font-family: Arial, sans-serif;
+            background: #000000;
+            color: #333333;
         }
 
-        @keyframes gradientMove {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
-        }
-
-        .ftco-section {
+        .login-container {
             width: 100%;
-            position: relative;
-            padding: 25px 0;
+            max-width: 420px;
         }
 
-        .container {
-            max-width: 1100px;
-            margin: auto;
-        }
-
-        .heading-section {
-            color: #ffffff;
-            font-family: 'Archivo Black', sans-serif;
-            font-size: 43px;
-            font-weight: 400;
-            letter-spacing: 2px;
-            margin-bottom: 35px;
-            text-shadow: 0 0 25px rgba(153, 183, 210, 0.3);
-            animation: fadeDown 0.6s ease both;
-        }
-
-        .login-wrap {
-            position: relative;
-            background: rgba(25, 38, 53, 0.88);
-            backdrop-filter: blur(18px);
-            -webkit-backdrop-filter: blur(18px);
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            border-radius: 22px;
-            padding: 42px 32px !important;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35),
-                        0 0 25px rgba(130, 165, 195, 0.10);
-            animation: cardAppear 0.65s ease both;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-
-        .login-wrap:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 25px 65px rgba(0, 0, 0, 0.4),
-                        0 0 30px rgba(130, 165, 195, 0.16);
-        }
-
-        .login-wrap h3 {
-            color: #ffffff;
-            font-family: 'Rajdhani', sans-serif;
-            font-size: 29px;
+        .heading {
+            text-align: center;
+            font-size: 30px;
             font-weight: 700;
-            margin-bottom: 12px !important;
+            letter-spacing: 2px;
+            color: #ffffff;
+            margin-bottom: 30px;
+        }
+
+        .login-box {
+            padding: 35px 30px;
+            border: 1px solid #e5e5e5;
+            border-radius: 6px;
+            background: #ffffff;
+        }
+
+        .login-box h3 {
+            text-align: center;
+            font-size: 23px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #222222;
         }
 
         .subtitle {
-            color: #c0ceda;
             text-align: center;
+            color: #777777;
             font-size: 14px;
-            margin-bottom: 32px;
+            margin-bottom: 28px;
         }
 
         .form-group {
             position: relative;
-            margin-bottom: 23px;
+            margin-bottom: 20px;
         }
 
         .form-control {
             width: 100%;
-            height: 54px;
-            border: 1px solid rgba(255, 255, 255, 0.18);
-            border-radius: 11px;
-            background: rgba(255, 255, 255, 0.07);
-            color: #ffffff;
-            padding: 12px 17px;
-            font-family: 'Lato', sans-serif;
-            font-size: 15px;
+            height: 48px;
+            padding: 12px 14px;
+            border: 1px solid #cccccc;
+            border-radius: 5px;
+            background: #ffffff;
+            color: #333333;
+            font-size: 14px;
             outline: none;
-            transition: all 0.25s ease;
-        }
-
-        .form-control::placeholder {
-            color: #b6c4d0;
         }
 
         .form-control:focus {
-            background: rgba(255, 255, 255, 0.11);
-            border-color: #9bbbd3;
-            box-shadow: 0 0 0 3px rgba(155, 187, 211, 0.13),
-                        0 0 18px rgba(155, 187, 211, 0.16);
-            color: #ffffff;
+            border-color: #222222;
         }
 
         .password-input {
-            padding-right: 48px;
+            padding-right: 42px;
         }
 
         .field-icon {
             position: absolute;
-            right: 17px;
-            top: 18px;
-            color: #c0ceda;
+            right: 14px;
+            top: 16px;
+            color: #777777;
             cursor: pointer;
-            z-index: 5;
-            font-size: 17px;
-            transition: color 0.2s ease;
-        }
-
-        .field-icon:hover {
-            color: #ffffff;
         }
 
         .submit {
-            height: 55px;
-            border: none;
-            border-radius: 11px;
-            background: linear-gradient(120deg, #587c98, #89a9c1);
+            background: #000000;
             color: #ffffff;
-            font-family: 'Rajdhani', sans-serif;
-            font-weight: 700;
-            font-size: 18px;
-            letter-spacing: 1px;
+            border: 1px solid #000000;
             cursor: pointer;
-            transition: all 0.25s ease;
+            font-size: 15px;
+            font-weight: 600;
         }
 
         .submit:hover {
-            background: linear-gradient(120deg, #7095b1, #a4bfd3);
-            transform: translateY(-3px);
-            box-shadow: 0 9px 25px rgba(104, 145, 177, 0.25);
+            background: #333333;
         }
 
-        .submit:active {
-            transform: scale(0.98);
-        }
-
-        .checkbox-wrap {
-            color: #d0dbe4;
-            font-size: 14px;
-            cursor: pointer;
-        }
-
-        .checkbox-wrap input {
-            accent-color: #89a9c1;
-            margin-right: 6px;
+        .alert {
+            padding: 11px;
+            margin-bottom: 15px;
+            border: 1px solid #e5bcbc;
+            border-radius: 5px;
+            background: #f9eeee;
+            color: #9b2929;
+            font-size: 13px;
         }
 
         .back-btn {
             display: block;
-            width: fit-content;
-            margin: 28px auto 0;
-            padding: 11px 22px;
-            border: 1px solid rgba(255, 255, 255, 0.25);
-            border-radius: 9px;
-            color: #dce7ef;
+            text-align: center;
+            margin-top: 23px;
+            color: #333333;
             text-decoration: none;
-            font-family: 'Rajdhani', sans-serif;
-            font-size: 16px;
-            font-weight: 700;
-            transition: all 0.25s ease;
+            font-size: 14px;
         }
 
         .back-btn:hover {
-            background: rgba(255, 255, 255, 0.12);
-            border-color: #9bbbd3;
-            color: #ffffff;
-            transform: translateY(-2px);
-            text-decoration: none;
+            color: #000000;
+            text-decoration: underline;
         }
 
-        .alert {
-            border-radius: 9px;
-            font-family: 'Lato', sans-serif;
-            font-size: 13px;
-        }
-
-        @keyframes cardAppear {
-            from {
-                opacity: 0;
-                transform: translateY(25px) scale(0.97);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0) scale(1);
-            }
-        }
-
-        @keyframes fadeDown {
-            from {
-                opacity: 0;
-                transform: translateY(-18px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        @media (max-width: 576px) {
-            .heading-section {
-                font-size: 36px;
+        @media (max-width: 480px) {
+            .login-box {
+                padding: 28px 20px;
             }
 
-            .login-wrap {
-                padding: 32px 23px !important;
-            }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            *, *::before, *::after {
-                animation-duration: 0.01ms !important;
-                transition-duration: 0.01ms !important;
+            .heading {
+                font-size: 25px;
             }
         }
     </style>
@@ -256,107 +146,87 @@
 
 <body>
 
-<section class="ftco-section">
-    <div class="container">
+    <div class="login-container">
 
-        <div class="row justify-content-center">
-            <div class="col-md-6 text-center mb-4">
-                <h2 class="heading-section">FORUM</h2>
-            </div>
-        </div>
+        <h2 class="heading">DISCUSSION FORUM</h2>
 
-        <div class="row justify-content-center">
-            <div class="col-md-6 col-lg-4">
+        <div class="login-box">
 
-                <div class="login-wrap">
+            <h3>Admin Login</h3>
+            <p class="subtitle">Welcome back! Sign in to continue.</p>
 
-                    <h3 class="text-center">Admin Login</h3>
-                    <p class="subtitle">Welcome back! Sign in to continue.</p>
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert" role="alert">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
 
-                    {% if messages %}
-                        {% for message in messages %}
-                            <div class="alert alert-danger" role="alert">
-                                {{ message }}
-                            </div>
-                        {% endfor %}
-                    {% endif %}
+            <form action="{% url 'admin_login' %}" method="post">
 
-                    <form action="{% url 'admin_login' %}" class="signin-form" method="post">
+                {% csrf_token %}
 
-                        {% csrf_token %}
-
-                        <div class="form-group">
-                            <input
-                                type="text"
-                                class="form-control"
-                                placeholder="Email"
-                                name="lo_mail"
-                                required
-                            >
-                        </div>
-
-                        <div class="form-group">
-                            <input
-                                id="password-field"
-                                type="password"
-                                class="form-control password-input"
-                                placeholder="Password"
-                                name="lo_pass"
-                                required
-                            >
-
-                            <span
-                                class="fa fa-fw fa-eye field-icon toggle-password"
-                                toggle="#password-field">
-                            </span>
-                        </div>
-
-                        <div class="form-group">
-                            <button
-                                type="submit"
-                                class="form-control submit">
-                                SIGN IN
-                            </button>
-                        </div>
-
-                        
-                    </form>
-
-                    <a href="{% url 'user_login_page' %}" class="back-btn">
-                        <i class="fa fa-arrow-left"></i>
-                        Back to User Login
-                    </a>
-
+                <div class="form-group">
+                    <input
+                        type="text"
+                        class="form-control"
+                        placeholder="Email"
+                        name="lo_mail"
+                        required
+                    >
                 </div>
 
-            </div>
+                <div class="form-group">
+                    <input
+                        id="password-field"
+                        type="password"
+                        class="form-control password-input"
+                        placeholder="Password"
+                        name="lo_pass"
+                        required
+                    >
+
+                    <span
+                        class="fa fa-fw fa-eye field-icon toggle-password"
+                        toggle="#password-field">
+                    </span>
+                </div>
+
+                <div class="form-group">
+                    <button type="submit" class="form-control submit">
+                        SIGN IN
+                    </button>
+                </div>
+
+            </form>
+
+            <a href="{% url 'user_login_page' %}" class="back-btn">
+                <i class="fa fa-arrow-left"></i>
+                Back to User Login
+            </a>
+
         </div>
 
     </div>
-</section>
 
-<script>
-    document.querySelector('.toggle-password').addEventListener('click', function () {
+    <script>
+        document.querySelector('.toggle-password').addEventListener('click', function () {
 
-        var passwordField = document.querySelector('#password-field');
+            var passwordField = document.querySelector('#password-field');
 
-        if (passwordField.type === 'password') {
-            passwordField.type = 'text';
-            this.classList.remove('fa-eye');
-            this.classList.add('fa-eye-slash');
-        } else {
-            passwordField.type = 'password';
-            this.classList.remove('fa-eye-slash');
-            this.classList.add('fa-eye');
-        }
+            if (passwordField.type === 'password') {
+                passwordField.type = 'text';
+                this.classList.remove('fa-eye');
+                this.classList.add('fa-eye-slash');
+            } else {
+                passwordField.type = 'password';
+                this.classList.remove('fa-eye-slash');
+                this.classList.add('fa-eye');
+            }
 
-    });
-</script>
-
-<script src="{% static 'reg/js/jquery.min.js' %}"></script>
-<script src="{% static 'reg/js/popper.js' %}"></script>
-<script src="{% static 'reg/js/bootstrap.min.js' %}"></script>
-<script src="{% static 'reg/js/main.js' %}"></script>
+        });
+    </script>
 
 </body>
 </html>

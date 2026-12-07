@@ -1,4 +1,6 @@
+
 <!DOCTYPE html>
+{% load static %}
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -8,31 +10,29 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
-    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Rajdhani:wght@500;600;700&family=Lato:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
+            font-family: Arial, sans-serif;
         }
 
         body {
-            background: #edf2ef;
-            color: #263b37;
-            font-family: 'Lato', sans-serif;
+            background: #f5f5f5;
+            color: #222;
             min-height: 100vh;
         }
 
-        /* Top Navigation */
+        /* Navbar */
         .top-navbar {
-            background: #102f2d;
-            padding: 16px 35px;
+            background: #000000;
+            color: #ffffff;
+            padding: 18px 25px;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            border-bottom: 1px solid #244642;
-            box-shadow: 0 3px 12px rgba(16, 47, 45, 0.12);
+            border-bottom: 1px solid #222;
         }
 
         .brand {
@@ -40,96 +40,73 @@
             align-items: center;
             gap: 12px;
             color: #ffffff;
-            font-family: 'Rajdhani', sans-serif;
-            font-size: 23px;
-            font-weight: 700;
-            letter-spacing: 0.8px;
+            font-size: 19px;
+            font-weight: 600;
         }
 
         .brand-icon {
-            width: 40px;
-            height: 40px;
-            background: #c4e76b;
-            color: #173c38;
-            border-radius: 10px;
+            width: 36px;
+            height: 36px;
+            background: #ffffff;
+            color: #000000;
+            border-radius: 4px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 17px;
-        }
-
-        .navbar-right {
-            display: flex;
-            align-items: center;
+            font-size: 15px;
         }
 
         .nav-link-btn {
             text-decoration: none;
-            color: #173c38;
-            background: #c4e76b;
-            padding: 10px 18px;
-            border-radius: 7px;
-            font-family: 'Rajdhani', sans-serif;
-            font-size: 15px;
-            font-weight: 700;
-            letter-spacing: 0.4px;
-            transition: 0.2s;
+            color: #ffffff;
+            border: 1px solid #ffffff;
+            padding: 9px 15px;
+            border-radius: 4px;
+            font-size: 13px;
         }
 
         .nav-link-btn:hover {
-            background: #d5f18c;
-            color: #102f2d;
-            transform: translateY(-1px);
+            background: #ffffff;
+            color: #000000;
         }
 
         /* Main Content */
         .page-container {
             max-width: 1200px;
-            margin: 38px auto;
+            margin: 30px auto;
             padding: 0 25px;
         }
 
         .page-header {
-            margin-bottom: 28px;
+            margin-bottom: 25px;
         }
 
         .page-header h1 {
-            font-family: 'Archivo Black', sans-serif;
-            font-size: 29px;
-            font-weight: 400;
-            color: #173c38;
-            letter-spacing: -0.5px;
-            margin-bottom: 9px;
+            font-size: 25px;
+            font-weight: 600;
+            color: #222;
+            margin-bottom: 8px;
         }
 
         .page-header p {
-            color: #71847e;
-            font-family: 'Lato', sans-serif;
+            color: #666;
             font-size: 14px;
-            font-weight: 400;
             margin: 0;
         }
 
         /* Alerts */
         .alert {
-            border-radius: 9px;
-            font-family: 'Lato', sans-serif;
+            border-radius: 4px;
             font-size: 13px;
-            border: none;
+            margin-bottom: 15px;
         }
 
-        .alert-info {
-            background: #e2eee8;
-            color: #245c4b;
-        }
-
-        /* Main Cards */
+        /* Cards */
         .dashboard-card {
             background: #ffffff;
-            border: 1px solid #dce7e1;
-            border-radius: 12px;
-            padding: 27px;
-            box-shadow: 0 4px 16px rgba(23, 60, 56, 0.045);
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 25px;
             margin-bottom: 25px;
         }
 
@@ -137,210 +114,183 @@
             display: flex;
             align-items: center;
             gap: 12px;
-            margin-bottom: 11px;
+            margin-bottom: 12px;
         }
 
         .section-icon {
-            width: 40px;
-            height: 40px;
-            border-radius: 9px;
-            background: #e8f0e9;
-            color: #315f4c;
+            width: 36px;
+            height: 36px;
+            background: #eeeeee;
+            color: #222222;
+            border-radius: 4px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 16px;
+            font-size: 15px;
         }
 
         .section-title h5 {
-            color: #173c38;
-            font-family: 'Rajdhani', sans-serif;
-            font-size: 21px;
-            font-weight: 700;
-            letter-spacing: 0.3px;
+            color: #222222;
+            font-size: 18px;
+            font-weight: 600;
             margin: 0;
         }
 
         .section-description {
-            color: #7a8b84;
-            font-family: 'Lato', sans-serif;
+            color: #666;
             font-size: 13px;
-            line-height: 1.7;
-            margin-bottom: 21px;
+            line-height: 1.6;
+            margin-bottom: 20px;
         }
 
         /* Generate Button */
         .generate-btn {
-            background: #173c38;
+            background: #222222;
             color: #ffffff;
             border: none;
-            padding: 11px 20px;
-            border-radius: 7px;
-            font-family: 'Rajdhani', sans-serif;
-            font-size: 16px;
-            font-weight: 700;
-            letter-spacing: 0.4px;
-            transition: 0.2s;
+            padding: 11px 18px;
+            border-radius: 4px;
+            font-size: 13px;
+            cursor: pointer;
         }
 
         .generate-btn:hover {
-            background: #28564d;
-            color: #ffffff;
-            transform: translateY(-1px);
+            background: #444444;
         }
 
         /* Invitation Code */
         .code-section {
-            background: #f0f5ef;
-            border: 1px solid #d5e5d5;
-            border-radius: 10px;
-            padding: 21px;
-            margin-top: 23px;
+            background: #f5f5f5;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            padding: 20px;
+            margin-top: 22px;
         }
 
         .code-heading {
-            color: #285b46;
-            font-family: 'Rajdhani', sans-serif;
-            font-size: 18px;
-            font-weight: 700;
-            letter-spacing: 0.4px;
-            margin-bottom: 13px;
+            color: #222;
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 12px;
         }
 
         .code-box {
             background: #ffffff;
-            border: 1px dashed #91b79a;
-            border-radius: 8px;
-            padding: 15px;
-            color: #285b46;
-            font-family: 'Lato', sans-serif;
+            border: 1px dashed #999;
+            border-radius: 4px;
+            padding: 14px;
+            color: #222;
             font-size: 14px;
             word-break: break-all;
         }
 
         .warning-text {
-            color: #a45b3e;
-            font-family: 'Lato', sans-serif;
+            color: #8a4b24;
             font-size: 12px;
-            font-weight: 700;
+            font-weight: 600;
         }
 
         .copy-btn {
-            background: #527d58;
+            background: #444444;
             color: #ffffff;
             border: none;
-            padding: 9px 16px;
-            border-radius: 7px;
-            font-family: 'Rajdhani', sans-serif;
-            font-size: 15px;
-            font-weight: 700;
-            letter-spacing: 0.3px;
-            transition: 0.2s;
+            padding: 9px 15px;
+            border-radius: 4px;
+            font-size: 13px;
+            cursor: pointer;
         }
 
         .copy-btn:hover {
-            background: #3c6745;
-            color: #ffffff;
+            background: #222222;
         }
 
         /* Table */
         .table-responsive {
-            border-radius: 9px;
-            overflow: hidden;
+            width: 100%;
+            overflow-x: auto;
         }
 
         .table {
             margin-bottom: 0;
-            border-color: #e0e9e3;
-            font-family: 'Lato', sans-serif;
+            border-color: #ddd;
             font-size: 13px;
         }
 
         .table thead th {
-            background: #e8f0e9;
-            color: #315747;
-            padding: 15px 13px;
-            font-family: 'Rajdhani', sans-serif;
-            font-size: 15px;
-            font-weight: 700;
-            letter-spacing: 0.5px;
+            background: #222222;
+            color: #ffffff;
+            padding: 14px 13px;
+            font-size: 13px;
+            font-weight: 600;
             white-space: nowrap;
-            border-bottom: 1px solid #d5e3d8;
         }
 
         .table tbody td {
-            padding: 14px 13px;
-            color: #5d7168;
+            padding: 13px;
+            color: #444444;
             background: #ffffff;
             vertical-align: middle;
-            font-size: 13px;
         }
 
         .table tbody tr:hover td {
-            background: #f5f8f5;
+            background: #f5f5f5;
         }
 
         /* Status Badges */
         .badge {
             padding: 7px 10px;
-            border-radius: 5px;
-            font-family: 'Rajdhani', sans-serif;
-            font-size: 13px;
-            font-weight: 700;
-            letter-spacing: 0.3px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 600;
         }
 
         .badge.bg-danger {
-            background: #f9e5e2 !important;
-            color: #a9473d !important;
+            background: #eeeeee !important;
+            color: #a52a2a !important;
         }
 
         .badge.bg-success {
-            background: #e0f0e3 !important;
-            color: #36734a !important;
+            background: #e5e5e5 !important;
+            color: #267343 !important;
         }
 
         .badge.bg-warning {
-            background: #f7efd9 !important;
-            color: #896b27 !important;
+            background: #eeeeee !important;
+            color: #755c20 !important;
         }
 
         /* Revoke Button */
         .revoke-btn {
-            background: #f9e9e6;
-            color: #a9473d;
-            border: 1px solid #efd2cc;
-            padding: 7px 13px;
-            border-radius: 6px;
-            font-family: 'Rajdhani', sans-serif;
-            font-size: 14px;
-            font-weight: 700;
-            letter-spacing: 0.3px;
-            transition: 0.2s;
+            background: #eeeeee;
+            color: #a52a2a;
+            border: 1px solid #cccccc;
+            padding: 7px 12px;
+            border-radius: 4px;
+            font-size: 12px;
+            cursor: pointer;
         }
 
         .revoke-btn:hover {
-            background: #a9473d;
+            background: #a52a2a;
             color: #ffffff;
         }
 
         .empty-message {
             padding: 25px !important;
-            color: #899a91 !important;
-            font-family: 'Lato', sans-serif;
+            color: #777777 !important;
             font-size: 13px;
         }
 
         /* Responsive */
         @media (max-width: 768px) {
             .top-navbar {
-                padding: 14px 18px;
+                padding: 15px;
                 flex-wrap: wrap;
-                gap: 14px;
+                gap: 12px;
             }
 
             .brand {
-                font-size: 20px;
+                font-size: 17px;
             }
 
             .navbar-right {
@@ -348,44 +298,40 @@
             }
 
             .nav-link-btn {
-                width: 100%;
+                display: block;
                 text-align: center;
             }
 
             .page-container {
-                margin-top: 25px;
+                margin-top: 22px;
                 padding: 0 15px;
-            }
-
-            .page-header h1 {
-                font-size: 25px;
-            }
-
-            .dashboard-card {
-                padding: 19px;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .brand {
-                font-size: 18px;
-            }
-
-            .brand-icon {
-                width: 35px;
-                height: 35px;
             }
 
             .page-header h1 {
                 font-size: 23px;
             }
 
-            .section-title h5 {
-                font-size: 19px;
+            .dashboard-card {
+                padding: 18px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .brand {
+                font-size: 16px;
+            }
+
+            .brand-icon {
+                width: 32px;
+                height: 32px;
             }
 
             .dashboard-card {
                 padding: 15px;
+            }
+
+            .section-title h5 {
+                font-size: 16px;
             }
         }
     </style>
@@ -422,8 +368,12 @@
 
     {% if messages %}
         {% for message in messages %}
-            <div class="alert alert-info">
+            <div class="alert alert-info alert-dismissible fade show" role="alert">
                 {{ message }}
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="alert"
+                        aria-label="Close"></button>
             </div>
         {% endfor %}
     {% endif %}
@@ -514,11 +464,16 @@
                 </thead>
 
                 <tbody>
+
                     {% for invitation in invitations %}
+
                     <tr>
                         <td>{{ invitation.id }}</td>
+
                         <td>{{ invitation.created_by.email }}</td>
+
                         <td>{{ invitation.created_at|date:"d M Y H:i" }}</td>
+
                         <td>{{ invitation.expires_at|date:"d M Y H:i" }}</td>
 
                         <td>
@@ -533,8 +488,10 @@
 
                         <td>
                             {% if not invitation.is_revoked and not invitation.used_at %}
+
                                 <form method="POST"
                                       action="{% url 'revoke_invitation' invitation.id %}">
+
                                     {% csrf_token %}
 
                                     <button type="submit"
@@ -543,7 +500,9 @@
                                         <i class="fa-solid fa-ban me-1"></i>
                                         Revoke
                                     </button>
+
                                 </form>
+
                             {% else %}
                                 -
                             {% endif %}
@@ -551,12 +510,15 @@
                     </tr>
 
                     {% empty %}
+
                     <tr>
                         <td colspan="6" class="text-center empty-message">
                             No invitation codes have been generated yet.
                         </td>
                     </tr>
+
                     {% endfor %}
+
                 </tbody>
 
             </table>
@@ -573,6 +535,8 @@
 
         navigator.clipboard.writeText(code).then(function() {
             alert("Invitation code copied successfully!");
+        }).catch(function() {
+            alert("Unable to copy the invitation code. Please copy it manually.");
         });
     }
 </script>
