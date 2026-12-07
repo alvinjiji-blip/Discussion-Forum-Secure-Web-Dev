@@ -92,11 +92,7 @@ For Windows PowerShell:
 
 Step 5: Install dependencies
 
-If a requirements.txt file is included in the repository, install the listed dependencies using:
-
 pip install -r requirements.txt
-
-Otherwise, install the required project dependencies separately.
 
 Step 6: Configure the application
 
@@ -107,6 +103,8 @@ Keep secret keys and other sensitive configuration details out of a public repos
 Step 7: Apply database migrations
 
 python manage.py migrate
+
+The database is created locally when migrations are applied. Existing user accounts, posts and uploaded media are not included in the repository.
 
 Step 8: Start the development server
 
